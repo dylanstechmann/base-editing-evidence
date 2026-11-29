@@ -173,6 +173,25 @@ class DomainRollupTests(unittest.TestCase):
         self.assertEqual(adverse["source_outcome_recorded"], 7)
         self.assertEqual(adverse["no_catalog_row"], 16)
 
+    def test_denominator_coverage_partitions_observation_ids_without_adding_unit_counts(self):
+        outcomes = ROOT / "data/outcomes.json"
+        studies = ROOT / "data/studies.json"
+        observations = json.loads(outcomes.read_bytes())["observations"]
+        for domain, expected in ((None, {"recorded": 27, "undocumented": 27}),
+                                 ("adverse_events", {"recorded": 6, "undocumented": 1})):
+            with self.subTest(domain=domain):
+                report = domain_rollup(outcomes, studies, domain=domain)
+                self.assertEqual(report["totals"]["observations_by_independent_unit_count"], expected)
+                for entry in report["domains"]:
+                    ids = entry["observation_ids_by_independent_unit_count"]
+                    rows = [row for row in observations if row["domain"] == entry["domain"]]
+                    self.assertCountEqual(ids["recorded"], [row["id"] for row in rows if row.get("n_independent_units") is not None])
+                    self.assertCountEqual(ids["undocumented"], [row["id"] for row in rows if row.get("n_independent_units") is None])
+                    self.assertEqual(set(ids["recorded"]) & set(ids["undocumented"]), set())
+        adverse = domain_rollup(outcomes, studies, domain="adverse_events")["domains"][0]
+        unknown_denominator, = adverse["observation_ids_by_independent_unit_count"]["undocumented"]
+        self.assertIn(unknown_denominator, adverse["observations_by_status"]["source_reports_no_signal"])
+
     def test_single_domain_rollup_and_unknown_domain_rejected(self):
         report = domain_rollup(ROOT / "data/outcomes.json", ROOT / "data/studies.json",
                               domain="adverse_events")

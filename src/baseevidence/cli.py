@@ -9,6 +9,7 @@ from baseevidence.audit import STAGES, coverage, load, study_report, substitutio
 from baseevidence.correction import correction
 from baseevidence.fetch import write_receipt
 from baseevidence.outcomes import DESIGNS, DOMAINS, HIERARCHIES, SIGNAL_ROLES, STATUSES, domain_rollup, outcome_report
+from baseevidence.plant_addendum import audit_plant_addendum, export_desk_receipt
 from baseevidence.receipts import verification_summary, verify_receipts
 from baseevidence.variants import variant_batch_report
 
@@ -52,6 +53,20 @@ def main(argv=None):
     rollup.add_argument("--studies", required=True)
     rollup.add_argument("--out", required=True)
     rollup.add_argument("--domain", choices=sorted(DOMAINS), help="Restrict the rollup to one outcome domain")
+    plant = actions.add_parser("audit-plant-addendum",
+                               help="Audit additive plant errata and agricultural boundary metadata; no full-text or protocol inference")
+    plant.add_argument("input", nargs="?", default=None,
+                       help="Plant addendum JSON path; defaults to data/plant_addendum.json")
+    plant.add_argument("--studies", default=None,
+                       help="Study catalog JSON path; defaults to data/studies.json")
+    plant.add_argument("--json", action="store_true",
+                       help="Emit deterministic sorted-key JSON audit summary")
+    desk = actions.add_parser("export-desk-receipt",
+                              help="Export deterministic SHA-256 provenance receipt for Research Desk and cross-repo custody")
+    desk.add_argument("--outcomes", required=True, help="Outcome catalog JSON path")
+    desk.add_argument("--studies", required=True, help="Study catalog JSON path")
+    desk.add_argument("--plant-addendum", default=None, help="Optional plant addendum JSON path")
+    desk.add_argument("--out", required=True, help="Destination JSON file path (must not already exist)")
     args = parser.parse_args(argv)
     try:
         if args.command == "change-class":
@@ -82,6 +97,22 @@ def main(argv=None):
         if args.command == "fetch-receipt":
             receipt = write_receipt(args.ext_id, Path(args.out), Path(args.raw_dir))
             print(json.dumps(receipt, indent=2, allow_nan=False))
+            return 0
+        if args.command == "audit-plant-addendum":
+            data_dir = Path(__file__).resolve().parents[2] / "data"
+            addendum_path = Path(args.input) if args.input is not None else data_dir / "plant_addendum.json"
+            studies_path = Path(args.studies) if args.studies is not None else data_dir / "studies.json"
+            summary = audit_plant_addendum(addendum_path, studies_path)
+            print(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False))
+            return 0
+        if args.command == "export-desk-receipt":
+            receipt = export_desk_receipt(
+                args.outcomes,
+                args.studies,
+                args.out,
+                plant_addendum_path=args.plant_addendum,
+            )
+            print(json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False))
             return 0
         if args.command == "audit-studies":
             report = study_report(args.input)

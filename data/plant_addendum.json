@@ -1,0 +1,130 @@
+{
+  "schema": "baseevidence-plant-addendum/1",
+  "status": "additive_plant_errata_and_domain_boundary_record",
+  "catalog_binding": {
+    "study_catalog_path": "data/studies.json",
+    "required_stage": "plant",
+    "modifies_core_catalog": false
+  },
+  "epistemic_boundaries": {
+    "substitutes_for_environmental_control": false,
+    "guide_design_or_protocol_provided": false,
+    "agronomic_or_field_efficacy_established": false,
+    "full_text_review_performed": false,
+    "correction_text_fetched_locally": false,
+    "human_clinical_transfer_established": false
+  },
+  "cross_repo_context": [
+    {
+      "repository": "uniStemCourseSimulators",
+      "relationship": "shared_citation_identifier_awareness_only",
+      "note": "Tracks the 2025 Nature Biotechnology author correction to Zong et al. (2017) as a link-only reference alongside the original article; no course content, rubrics, or text are imported here."
+    },
+    {
+      "repository": "rural-florida-agriculture",
+      "relationship": "separate_environmental_control_domain",
+      "note": "Crop energy, water, and outage-resilience models remain completely separate from sequence-level plant base-editing records; genetic editing records do not substitute for environmental-control modeling or site engineering."
+    },
+    {
+      "repository": "habitat-resource-sandbox",
+      "relationship": "separate_habitat_resource_domain",
+      "note": "Closed-loop habitat resource-allocation models remain separate from plant base-editing evidence; sequence conversion in protoplasts or T0 plants does not establish habitat food-production viability."
+    }
+  ],
+  "entries": [
+    {
+      "study_id": "plant-cbe-2017",
+      "primary_citation": {
+        "pmid": "28244994",
+        "doi": "10.1038/nbt.3811",
+        "source_url": "https://www.nature.com/articles/nbt.3811",
+        "receipt_file": "data/plant_metadata_receipt.json"
+      },
+      "local_review_status": "abstract_only_indexed_metadata",
+      "corrections": [
+        {
+          "kind": "author_correction",
+          "pmid": "40275090",
+          "doi": "10.1038/s41587-025-02671-3",
+          "url": "https://doi.org/10.1038/s41587-025-02671-3",
+          "correction_to_pmid": "28244994",
+          "publication_year": 2025,
+          "status": "linked_correction_unfetched_locally",
+          "note": "Published correction record linked by identifier only; correction notice text and raw API response were not fetched locally and no correction details are inferred."
+        }
+      ],
+      "agricultural_domain_limits": {
+        "conditional_regeneration_vs_field_stability": "Abstract reports conversion frequencies in protoplasts and regenerated T0 crop plants; conditional editing among regenerated calli/plants is distinct from multi-generation field-line stability or agronomic yield.",
+        "tissue_culture_regeneration_bottleneck": "Transformation and tissue-culture regeneration bottlenecks across rice, wheat, and maize genotypes are not quantified in the accessed abstract.",
+        "off_target_and_byproduct_screening": "Abstract does not provide whole-genome off-target or unintended-byproduct denominators; see plant-cbe-offtargets-2019 for a separate rice whole-genome off-target assessment.",
+        "environmental_control_separation": "Sequence conversion in crop plants does not model or replace irrigation, climate, energy, or outage-control engineering tracked in rural-florida-agriculture or habitat-resource-sandbox."
+      },
+      "denominator_gaps": {
+        "progeny_generation_tracked": "not_stated_in_accessed_abstract",
+        "regenerated_t0_plant_count": null,
+        "independent_field_lines": null,
+        "tissue_culture_regeneration_rate": null,
+        "whole_genome_offtarget_screen_count": null
+      },
+      "substitutes_for_environmental_control": false,
+      "guide_design_or_protocol_provided": false
+    },
+    {
+      "study_id": "plant-cbe-offtargets-2019",
+      "primary_citation": {
+        "pmid": "30819931",
+        "doi": "10.1126/science.aaw7166",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/30819931/",
+        "receipt_file": "data/plant_metadata_receipt.json"
+      },
+      "local_review_status": "abstract_only_indexed_metadata",
+      "corrections": [],
+      "agricultural_domain_limits": {
+        "conditional_regeneration_vs_field_stability": "Whole-genome sequencing of BE3, HF1-BE3, and ABE treated rice plants reports unintended C-to-T-enriched variants rather than agronomic field stability.",
+        "tissue_culture_regeneration_bottleneck": "Tissue-culture somaclonal background and regeneration selection effects are not quantified per group in the accessed abstract.",
+        "off_target_and_byproduct_screening": "Reports genome-wide off-target C-to-T-enriched variants for BE3 and HF1-BE3 (including without single-guide RNA) but not ABE in the tested rice system; condition-specific and not a universal safety bound.",
+        "environmental_control_separation": "Off-target sequence screening in rice does not substitute for agricultural infrastructure, water, energy, or controlled-environment engineering."
+      },
+      "denominator_gaps": {
+        "progeny_generation_tracked": "not_stated_in_accessed_abstract",
+        "regenerated_t0_plant_count": null,
+        "independent_field_lines": null,
+        "tissue_culture_regeneration_rate": null,
+        "whole_genome_offtarget_screen_count": null
+      },
+      "substitutes_for_environmental_control": false,
+      "guide_design_or_protocol_provided": false
+    },
+    {
+      "study_id": "rice-seedcoat-cbe-2021",
+      "primary_citation": {
+        "pmid": "33471329",
+        "doi": "10.1007/978-1-0716-1068-8_9",
+        "source_url": "https://doi.org/10.1007/978-1-0716-1068-8_9",
+        "receipt_file": "data/pigmentation_metadata_receipt.json"
+      },
+      "local_review_status": "abstract_only_indexed_metadata",
+      "corrections": [],
+      "agricultural_domain_limits": {
+        "conditional_regeneration_vs_field_stability": "Indexed record is a methods chapter describing cytidine-deaminase base editing of grain-size and seed-coat-color loci in rice; accessed abstract reports no quantitative editing or multi-generation field-line results.",
+        "tissue_culture_regeneration_bottleneck": "Methods abstract does not report regeneration survival denominators, chimeric T0 frequencies, or genotype transferability.",
+        "off_target_and_byproduct_screening": "Accessed methods-chapter abstract reports no off-target or byproduct measurements; no guide sequences or laboratory instructions are reproduced here.",
+        "environmental_control_separation": "Seed-coat and grain-size trait-locus methodology is distinct from environmental-control, power, water, or habitat-life-support modeling."
+      },
+      "denominator_gaps": {
+        "progeny_generation_tracked": "not_stated_in_accessed_abstract",
+        "regenerated_t0_plant_count": null,
+        "independent_field_lines": null,
+        "tissue_culture_regeneration_rate": null,
+        "whole_genome_offtarget_screen_count": null
+      },
+      "substitutes_for_environmental_control": false,
+      "guide_design_or_protocol_provided": false
+    }
+  ],
+  "limits": [
+    "All three plant entries remain abstract-only indexed metadata in this repository; full texts and publisher correction notices were not retrieved or independently reviewed.",
+    "Linked correction metadata records publication identifiers only; no correction text, raw HTTP response, or scientific reassessment is fabricated or implied.",
+    "No guide RNA sequences, PAM designs, transformation protocols, agronomic claims, or environmental-control substitutes are provided."
+  ]
+}

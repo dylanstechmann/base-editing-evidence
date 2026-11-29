@@ -130,10 +130,13 @@ def domain_rollup(outcome_path, study_path, *, domain=None):
     entries = []
     for target in targets:
         statuses_by_study = {study["id"]: {} for study in studies}
+        denominator_ids = {"recorded": [], "undocumented": []}
         for row in observations:
             if row["domain"] == target:
                 statuses = statuses_by_study[row["study_id"]]
                 statuses.setdefault(row["status"], []).append(row["id"])
+                bucket = "undocumented" if row.get("n_independent_units") is None else "recorded"
+                denominator_ids[bucket].append(row["id"])
         coverage = {}
         for study in studies:
             statuses = statuses_by_study[study["id"]]
@@ -157,6 +160,7 @@ def domain_rollup(outcome_path, study_path, *, domain=None):
                          if row["domain"] == target and row["status"] == status]
                 for status in sorted(STATUSES)},
             "coverage_by_study": coverage,
+            "observation_ids_by_independent_unit_count": denominator_ids,
         })
     return {
         "schema": "outcome-domain-rollup/1",
@@ -168,6 +172,10 @@ def domain_rollup(outcome_path, study_path, *, domain=None):
             "studies": len(studies),
             "domains": len(targets),
             "observations": len(observations),
+            "observations_by_independent_unit_count": {
+                bucket: sum(len(entry["observation_ids_by_independent_unit_count"][bucket]) for entry in entries)
+                for bucket in ("recorded", "undocumented")
+            },
             "observation_ids_by_role_and_status": _observation_ids_by_role_and_status(observations),
         },
         "outcomes_sha256": digest,

@@ -51,6 +51,8 @@ baseevidence audit-variant-batch examples/variant_batch.json --out artifacts/var
 baseevidence audit-studies data/studies.json --out artifacts/source-audit
 baseevidence audit-coverage examples/coverage.json --out artifacts/count-demo
 baseevidence audit-outcomes data/outcomes.json --studies data/studies.json --out artifacts/outcome-audit
+baseevidence audit-plant-addendum data/plant_addendum.json --studies data/studies.json --json
+baseevidence export-desk-receipt --outcomes data/outcomes.json --studies data/studies.json --plant-addendum data/plant_addendum.json --out artifacts/desk-receipt.json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
@@ -96,6 +98,32 @@ to `audit-outcomes` and choose a fresh output directory. The resulting
 status. Its coverage field distinguishes studies with no catalog row, those
 with only explicit review gaps, and those with a recorded finding, including
 a source reporting no signal. Mixed records retain their individual statuses.
+
+Use `rollup-domains data/outcomes.json --studies data/studies.json --out OUTPUT`
+to inspect independent-unit count coverage. Each domain groups observation IDs
+by whether the catalog records an independent-unit count. Totals count
+observation rows, so one study can contribute to several rows. In the bundled
+catalog, 27 of 54 rows have a count. With `--domain adverse_events`, six of
+seven have a count. The seventh records a source-reported no-signal finding
+with an undocumented denominator.
+
+Use `audit-plant-addendum [PATH] [--studies data/studies.json] [--json]` to
+validate the additive [plant errata and boundary dataset](data/plant_addendum.json)
+(`baseevidence-plant-addendum/1`) against the three `plant`-stage study cards
+without altering the byte-pinned `data/studies.json` or `data/outcomes.json`
+files. It links the 2025 Nature Biotechnology author correction to Zong et al.
+2017 (`PMID 40275090`, `DOI 10.1038/s41587-025-02671-3`, status
+`linked_correction_unfetched_locally`) and records agricultural denominator gaps
+and explicit separation from environmental-control models
+(`substitutes_for_environmental_control: false`,
+`guide_design_or_protocol_provided: false`).
+
+Use `export-desk-receipt --outcomes data/outcomes.json --studies data/studies.json [--plant-addendum data/plant_addendum.json] --out PATH`
+to write an append-only, deterministic `baseevidence-desk-receipt/1` provenance
+receipt pinning input SHA-256 digests, the `outcome-domain-rollup/1` digest,
+structural receipt totals, summary counts, and explicit epistemic boundaries
+(`scientific_review: "not_established_by_this_tool"`) for Research Desk and
+cross-repository receipt-custody checks.
 
 Signal roles now distinguish benefit, harm, context and unclear observations.
 A detected RNA off-target signal is not a benefit, and no detected serious
