@@ -92,6 +92,26 @@ class AuditChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate JSON key: key"):
             parse_json(b'{"outer":{"key":1,"key":2}}')
 
+    def test_nonfinite_numbers_are_rejected_in_nested_metadata(self):
+        for token in (b"NaN", b"Infinity", b"-Infinity", b"1e999", b"-1e999"):
+            with self.subTest(token=token):
+                with self.assertRaisesRegex(ValueError, "Nonfinite JSON number"):
+                    parse_json(b'{"fixture":{"value":' + token + b'}}')
+
+    def test_nonfinite_metadata_fails_before_audit_creates_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.json"
+            output = Path(directory) / "output"
+            source.write_text(
+                json.dumps({**self.counts, "optional_metadata": float("nan")}),
+                encoding="utf-8",
+            )
+
+            with self.assertRaises(SystemExit) as caught:
+                main(["audit-coverage", str(source), "--out", str(output)])
+            self.assertEqual(caught.exception.code, 2)
+            self.assertFalse(output.exists())
+
     def test_bom_and_bytearray_json_input_are_accepted(self):
         raw = bytearray(b"\xef\xbb\xbf" + b'{"outer":{"value":1}}')
         self.assertEqual(parse_json(raw), {"outer": {"value": 1}})

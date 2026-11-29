@@ -138,15 +138,36 @@ the test suite against given receipt files, defaulting to
 `data/*receipt*.json`. It verifies declared HTTPS Europe PMC REST retrieval
 URLs, 64-hex digests, ISO timestamps, record identifiers and records-hash
 binding, and reports per-file pass or fail without re-retrieving anything.
-It does not authenticate record-to-card binding or source truth. Declared
+A declared `records_sha256` requires the committed record block, including on
+receipts that also declare a response digest. Each digest must contain exactly
+64 lowercase hexadecimal characters. Record-to-card binding and source truth
+require independent review. Declared
 `published_source` batch rows now require an HTTPS, DOI or PMID
 `source_reference`; free-text citations are rejected as not locatable.
+
+`verify-receipts --json` emits the stable machine-readable summary schema
+`baseevidence-receipt-verification/1` with sorted keys and an LF terminator.
+It reports top-level `schema`, `status`, `totals` (`receipts`, `verified`,
+`failed`), `limits` and per-file `receipts` entries sorted by filename. Each
+entry carries `file`, the receipt file's own `sha256`, `format_ok`,
+`records_block_ok` and `status`. `records_block_ok` is `true` when a declared
+`records_sha256` binds the committed record block, `false` when a declaration
+is unmet, and `null` when the receipt declares no records digest. The default
+report is unchanged, and neither form re-retrieves sources or authenticates
+record-to-card binding.
 
 Both receipt paths reuse `baseevidence.audit.parse_json` on exact input bytes.
 The parser accepts bytes and bytearray UTF-8 JSON with an optional BOM, rejects
 non-bytes input and rejects duplicate keys at every object depth.
-`verify_receipts` collects JSON and structural failures by filename and continues
-through the remaining paths. `write_receipt` parses immediately after retrieval
+`verify_receipts` rejects duplicate input basenames before validation so one
+file cannot overwrite another result. With unique basenames, it collects JSON
+and structural failures by filename and continues through the remaining paths.
+
+Compatibility note (2026-11-28): duplicate receipt basenames now fail closed
+before per-receipt validation. This intentional behavior change prevents a
+later receipt from overwriting an earlier result keyed by basename; the
+`--json` summary inherits the same rule.
+`write_receipt` parses immediately after retrieval
 and append-only existence checks, before creating destination directories or
 writing either artifact. Parsing never canonicalizes retained bytes;
 `response_sha256` covers the original response bytes, including any BOM.

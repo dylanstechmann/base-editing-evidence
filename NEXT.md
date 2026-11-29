@@ -4,7 +4,7 @@ This file preserves the session-end state for future AI-assisted tranches.
 Working conventions and the tranche recipe live in AGENTS.md and
 EVIDENCE_INTAKE.md; this file records what remains open, not how to work.
 
-## Current state (2026-10-24, tag v0.3.0)
+## Tagged state (2026-10-24, tag v0.3.0)
 
 - 23 source cards across 7 stages: human_cells 7, animal 7, plant 3,
   human_cohort 2, human_case 1, human_trial 3.
@@ -13,6 +13,40 @@ EVIDENCE_INTAKE.md; this file records what remains open, not how to work.
 - 41 unit tests, Ruff clean, 20 provenance receipts all passing
   `baseevidence verify-receipts`. Current snapshot:
   examples/outcome-audit-domain-gaps/report.json.
+
+## Continuation verification (2026-11-27, agent-run)
+
+- 54 standard-library unit tests pass.
+- `rollup-domains` reports 54 observations across 11 domains in the
+  whole-catalog rollup. Each domain's coverage counts use all 23 catalogued
+  studies as the denominator.
+- `--domain adverse_events` scopes observation totals and role/status IDs to
+  seven adverse-events observations while retaining the 23-study coverage
+  denominator: 7 recorded outcomes, 0 explicit review gaps and 16
+  `no_catalog_row` studies. Recorded `source_reports_no_signal` observations
+  remain recorded outcomes, not missing rows or zero-risk findings.
+- A scratch regeneration of `audit-outcomes` matched the pinned 101,772-byte
+  LF report and SHA-256
+  `9ef4b8c0d76a35b5249c55808414abcee38bf5e5fadb85073395cb50582f29c6`
+  exactly. Existing pinned artifacts were not overwritten. This continuation
+  adds no source records, outcome records or biological evidence.
+
+The JSON reader requires finite numbers throughout evidence inputs, including
+optional metadata. Missing numerical values can be represented with JSON null.
+
+## Continuation verification (2026-11-28, agent-run)
+
+- 68 standard-library unit tests pass.
+- `verify-receipts --json` now emits the stable
+  `baseevidence-receipt-verification/1` summary with per-receipt file SHA-256,
+  `format_ok`, `records_block_ok` and status plus totals; the default report
+  is unchanged and all 20 committed receipts verify. Negative fixtures cover
+  a declared `records_sha256` without a record block, uppercase hex, embedded
+  newlines and duplicate basenames (still fail-closed).
+- No source cards, study records or outcome records were added; the
+  2026-11-27 pinned audit snapshot remains byte-identical. This tranche is
+  software verification, not new biological evidence or an editor-safety
+  claim.
 
 ## Open tranches, in rough value order
 

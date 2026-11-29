@@ -10,6 +10,17 @@ DESIGNS = {"between_groups", "within_subject", "uncontrolled_case", "no_comparat
 HIERARCHIES = {"primary", "secondary", "post_hoc", "exploratory", "not_stated"}
 
 
+def _observation_ids_by_role_and_status(observations):
+    return {
+        role: {
+            status: [row["id"] for row in observations
+                     if row["signal_role"] == role and row["status"] == status]
+            for status in sorted(STATUSES)
+        }
+        for role in sorted(SIGNAL_ROLES)
+    }
+
+
 def audit_outcomes(document, studies):
     """Source catalog membership binds stage/model; observation text needs review.
 
@@ -64,9 +75,7 @@ def audit_outcomes(document, studies):
             "observations": qualified,
             "documented_domains_by_study": documented,
             "undocumented_domains_in_catalog": {key: sorted(DOMAINS - set(domains)) for key, domains in documented.items()},
-            "observation_ids_by_role_and_status": {
-                role: {status: [r["id"] for r in qualified if r["signal_role"] == role and r["status"] == status]
-                       for status in sorted(STATUSES)} for role in sorted(SIGNAL_ROLES)},
+            "observation_ids_by_role_and_status": _observation_ids_by_role_and_status(qualified),
             "functional_rescue_inferred": False, "causal_effect_estimated": False,
             "limits": ["Observation text and declared hierarchy are not authenticated by schema validation.",
                        "Undocumented domains are gaps in this catalog, not proof the source omitted an assay.",
@@ -102,3 +111,70 @@ def outcome_report(outcome_path, study_path, *, domain=None):
                             "observation_ids_by_status": statuses})
         report["domain_review"] = {"domain": domain, "studies": entries}
     return {**report, "outcomes_sha256": digest, "study_catalog_sha256": source_digest}
+
+
+def domain_rollup(outcome_path, study_path, *, domain=None):
+    """Roll up per-domain catalog coverage without rescue inference.
+
+    A missing row is undocumented-in-this-catalog; ``source_reports_no_signal``
+    stays a distinct recorded status and never becomes "no outcome".
+    """
+    if domain is not None and domain not in DOMAINS:
+        raise ValueError("Unknown outcome domain")
+    document, digest = load(outcome_path)
+    catalog, source_digest = load(study_path)
+    studies = validate_studies(catalog)
+    report = audit_outcomes(document, studies)
+    targets = [domain] if domain is not None else sorted(DOMAINS)
+    observations = [row for row in report["observations"] if row["domain"] in targets]
+    entries = []
+    for target in targets:
+        statuses_by_study = {study["id"]: {} for study in studies}
+        for row in observations:
+            if row["domain"] == target:
+                statuses = statuses_by_study[row["study_id"]]
+                statuses.setdefault(row["status"], []).append(row["id"])
+        coverage = {}
+        for study in studies:
+            statuses = statuses_by_study[study["id"]]
+            if not statuses:
+                kind = "no_catalog_row"
+            elif statuses.keys() == {"not_assessed_in_review"}:
+                kind = "explicit_review_gap"
+            else:
+                kind = "source_outcome_recorded"
+            coverage[study["id"]] = kind
+        entries.append({
+            "domain": target,
+            "studies": len(studies),
+            "source_outcome_recorded": sum(1 for kind in coverage.values()
+                                           if kind == "source_outcome_recorded"),
+            "explicit_review_gap": sum(1 for kind in coverage.values()
+                                       if kind == "explicit_review_gap"),
+            "no_catalog_row": sum(1 for kind in coverage.values() if kind == "no_catalog_row"),
+            "observations_by_status": {
+                status: [row["id"] for row in observations
+                         if row["domain"] == target and row["status"] == status]
+                for status in sorted(STATUSES)},
+            "coverage_by_study": coverage,
+        })
+    return {
+        "schema": "outcome-domain-rollup/1",
+        "status": "source_linked_domain_coverage_rollup",
+        "functional_rescue_inferred": False,
+        "causal_effect_estimated": False,
+        "domains": entries,
+        "totals": {
+            "studies": len(studies),
+            "domains": len(targets),
+            "observations": len(observations),
+            "observation_ids_by_role_and_status": _observation_ids_by_role_and_status(observations),
+        },
+        "outcomes_sha256": digest,
+        "study_catalog_sha256": source_digest,
+        "limits": [
+            "A missing row is undocumented in this catalog, never unmeasured in the source.",
+            "source_reports_no_signal is a recorded status, distinct from a missing row and from zero risk.",
+            "No combined efficacy, safety or evidence-quality score is calculated.",
+        ],
+    }

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from baseevidence.audit import validate_studies
 from baseevidence.cli import main
-from baseevidence.outcomes import audit_outcomes, outcome_report
+from baseevidence.outcomes import audit_outcomes, domain_rollup, outcome_report
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -155,6 +155,59 @@ class OutcomeTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 main(["audit-outcomes", str(path), "--studies", str(ROOT / "data/studies.json"), "--out", str(output)])
             self.assertFalse(output.exists())
+
+
+class DomainRollupTests(unittest.TestCase):
+    def test_rollup_matches_catalog_facts_and_sums(self):
+        report = domain_rollup(ROOT / "data/outcomes.json", ROOT / "data/studies.json")
+        self.assertEqual(report["schema"], "outcome-domain-rollup/1")
+        self.assertEqual(report["totals"]["studies"], 23)
+        self.assertEqual(report["totals"]["observations"], 54)
+        self.assertEqual(len(report["domains"]), 11)
+        for entry in report["domains"]:
+            self.assertEqual(entry["studies"], 23)
+            self.assertEqual(len(entry["coverage_by_study"]), 23)
+            self.assertEqual(entry["source_outcome_recorded"] + entry["explicit_review_gap"]
+                             + entry["no_catalog_row"], entry["studies"])
+        adverse = next(entry for entry in report["domains"] if entry["domain"] == "adverse_events")
+        self.assertEqual(adverse["source_outcome_recorded"], 7)
+        self.assertEqual(adverse["no_catalog_row"], 16)
+
+    def test_single_domain_rollup_and_unknown_domain_rejected(self):
+        report = domain_rollup(ROOT / "data/outcomes.json", ROOT / "data/studies.json",
+                              domain="adverse_events")
+        self.assertEqual([entry["domain"] for entry in report["domains"]], ["adverse_events"])
+        entry = report["domains"][0]
+        by_status = entry["observations_by_status"]
+        totals = report["totals"]
+        self.assertEqual(totals["studies"], 23)
+        self.assertEqual(totals["observations"], 7)
+        self.assertEqual(entry["studies"], 23)
+        self.assertEqual(len(entry["coverage_by_study"]), 23)
+        self.assertEqual(entry["source_outcome_recorded"], 7)
+        self.assertEqual(entry["explicit_review_gap"], 0)
+        self.assertEqual(entry["no_catalog_row"], 16)
+        self.assertEqual(len(by_status["source_reports_no_signal"]), 3)
+        self.assertEqual(len(by_status["source_reports_signal"]), 4)
+        self.assertEqual(totals["observations"], sum(len(ids) for ids in by_status.values()))
+        for status, ids in by_status.items():
+            self.assertCountEqual(
+                [observation_id for role in totals["observation_ids_by_role_and_status"].values()
+                 for observation_id in role[status]],
+                ids,
+            )
+        with self.assertRaises(ValueError):
+            domain_rollup(ROOT / "data/outcomes.json", ROOT / "data/studies.json",
+                          domain="not_a_domain")
+
+    def test_rollup_cli_writes_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "rollup"
+            main(["rollup-domains", str(ROOT / "data/outcomes.json"),
+                  "--studies", str(ROOT / "data/studies.json"), "--out", str(output)])
+            written = json.loads((output / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(written["schema"], "outcome-domain-rollup/1")
+            self.assertEqual(written["totals"]["studies"], 23)
 
 
 if __name__ == "__main__":

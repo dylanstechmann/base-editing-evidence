@@ -27,9 +27,8 @@ somatic genome repair, stem-cell constructs and regenerative tissues.
 
 The foundational methods papers are now full-text reviewed in
 [FOUNDATIONAL_METHODS_REVIEW.md](FOUNDATIONAL_METHODS_REVIEW.md), which retains
-their cell-line denominators and selected off-target readouts; the
-[domain-gaps snapshot](examples/outcome-audit-domain-gaps/report.json)
-is the current outcome snapshot, with earlier snapshots historical.
+their cell-line denominators and selected off-target readouts. Earlier outcome
+snapshots remain historical records of their respective catalog inputs.
 
 The synthetic count example reaches 500 of 1,000 cells, records intended edits
 in 300, and intended-only products in 250. The conditional intended-edit rate
@@ -46,6 +45,7 @@ baseevidence change-class A G --coordinate-system reference_forward_strand
 baseevidence correction-class --pathogenic G --corrected A --coordinate-system reference_forward_strand
 baseevidence schema
 baseevidence verify-receipts
+baseevidence verify-receipts --json
 baseevidence fetch-receipt 41931046 --out data/beacon_response_receipt.json --raw-dir data/raw
 baseevidence audit-variant-batch examples/variant_batch.json --out artifacts/variant-demo
 baseevidence audit-studies data/studies.json --out artifacts/source-audit
@@ -65,6 +65,17 @@ rejection. Receipt verification names malformed or duplicate JSON failures while
 continuing through other files. Fetch parsing precedes directory creation and
 writes; accepted response bytes are retained and hashed exactly as retrieved.
 
+`verify-receipts --json` emits the deterministic
+`baseevidence-receipt-verification/1` summary: per-receipt file SHA-256,
+`format_ok`, `records_block_ok` (`null` when no records digest is declared)
+and status, plus totals, with sorted keys and an LF terminator. The default
+report is unchanged; neither form re-retrieves or authenticates sources.
+
+Compatibility note (2026-11-28): duplicate receipt basenames now fail closed
+before per-receipt validation. This intentional behavior change prevents a
+later receipt from overwriting an earlier result keyed by basename, and the
+`--json` summary inherits the same rule.
+
 The [outcome inventory](data/outcomes.json) links each observation to an existing
 source card and retains comparator design, endpoint hierarchy, independent unit,
 follow-up and access scope. Its eleven domains distinguish sequence products, RNA,
@@ -72,6 +83,19 @@ organ function, clinical response, adverse events and durability. A clinical
 case cannot gain independent patients from repeated visits. Missing domains
 mean undocumented in this catalog; the tool does not conclude that the paper
 omitted them, calculate an efficacy score or infer functional rescue.
+
+The [current outcome snapshot](examples/outcome-audit-reproducible/report.json)
+reproduces from the Git versions of the two catalogs. Both inputs use LF line
+endings on checkout. The [earlier snapshot](examples/outcome-audit-domain-gaps/report.json)
+records the same observations and different input hashes because its original
+input files used CRLF line endings.
+
+To inspect one domain across all catalogued studies, add `--domain adverse_events`
+to `audit-outcomes` and choose a fresh output directory. The resulting
+`domain_review` lists each study's stage, source link and observation IDs by
+status. Its coverage field distinguishes studies with no catalog row, those
+with only explicit review gaps, and those with a recorded finding, including
+a source reporting no signal. Mixed records retain their individual statuses.
 
 Signal roles now distinguish benefit, harm, context and unclear observations.
 A detected RNA off-target signal is not a benefit, and no detected serious

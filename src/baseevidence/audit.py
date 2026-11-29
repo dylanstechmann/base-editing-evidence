@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -85,11 +86,27 @@ def _unique(pairs):
     return obj
 
 
+def _reject_constant(value):
+    raise ValueError(f"Nonfinite JSON number: {value}")
+
+
+def _finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        _reject_constant(value)
+    return number
+
+
 def parse_json(raw):
-    """Parse UTF-8 JSON and reject duplicate object keys."""
+    """Parse UTF-8 JSON with unique object keys and finite numbers."""
     if not isinstance(raw, (bytes, bytearray)):
         raise ValueError("JSON input must be bytes")
-    return json.loads(bytes(raw).decode("utf-8-sig"), object_pairs_hook=_unique)
+    return json.loads(
+        bytes(raw).decode("utf-8-sig"),
+        object_pairs_hook=_unique,
+        parse_constant=_reject_constant,
+        parse_float=_finite_float,
+    )
 
 
 def load(path):

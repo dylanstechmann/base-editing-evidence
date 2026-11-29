@@ -8,8 +8,8 @@ from baseevidence import __version__
 from baseevidence.audit import STAGES, coverage, load, study_report, substitution
 from baseevidence.correction import correction
 from baseevidence.fetch import write_receipt
-from baseevidence.outcomes import DESIGNS, DOMAINS, HIERARCHIES, SIGNAL_ROLES, STATUSES, outcome_report
-from baseevidence.receipts import verify_receipts
+from baseevidence.outcomes import DESIGNS, DOMAINS, HIERARCHIES, SIGNAL_ROLES, STATUSES, domain_rollup, outcome_report
+from baseevidence.receipts import verification_summary, verify_receipts
 from baseevidence.variants import variant_batch_report
 
 
@@ -31,6 +31,8 @@ def main(argv=None):
     variants.add_argument("--out", required=True)
     receipts = actions.add_parser("verify-receipts", help="Structural receipt integrity, not re-retrieval or authentication")
     receipts.add_argument("paths", nargs="*", help="Receipt files; defaults to data/*receipt*.json")
+    receipts.add_argument("--json", action="store_true",
+                          help="Emit the stable machine-readable verification summary")
     fetch = actions.add_parser("fetch-receipt", help="Live exact-EXT_ID Europe PMC retrieval; retains raw response bytes, adds no interpretation")
     fetch.add_argument("ext_id")
     fetch.add_argument("--out", required=True)
@@ -45,6 +47,11 @@ def main(argv=None):
     outcomes.add_argument("--out", required=True)
     outcomes.add_argument("--domain", choices=sorted(DOMAINS),
                           help="Show recorded observations and review gaps per study for one domain")
+    rollup = actions.add_parser("rollup-domains", help="Per-domain coverage rollup; a missing row stays distinct from no signal")
+    rollup.add_argument("input")
+    rollup.add_argument("--studies", required=True)
+    rollup.add_argument("--out", required=True)
+    rollup.add_argument("--domain", choices=sorted(DOMAINS), help="Restrict the rollup to one outcome domain")
     args = parser.parse_args(argv)
     try:
         if args.command == "change-class":
@@ -65,6 +72,10 @@ def main(argv=None):
             paths = args.paths or sorted((Path(__file__).resolve().parents[2] / "data").glob("*receipt*.json"))
             if not paths:
                 raise ValueError("No receipt paths given and none found under data/")
+            if args.json:
+                summary = verification_summary(paths)
+                print(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False))
+                return 0 if not summary["totals"]["failed"] else 1
             report = verify_receipts(paths)
             print(json.dumps(report, indent=2, allow_nan=False))
             return 0 if not report["failures"] else 1
@@ -76,6 +87,8 @@ def main(argv=None):
             report = study_report(args.input)
         elif args.command == "audit-outcomes":
             report = outcome_report(args.input, args.studies, domain=args.domain)
+        elif args.command == "rollup-domains":
+            report = domain_rollup(args.input, args.studies, domain=args.domain)
         elif args.command == "audit-variant-batch":
             report = variant_batch_report(args.input)
         else:
