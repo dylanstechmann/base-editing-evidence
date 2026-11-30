@@ -49,7 +49,8 @@ baseevidence verify-receipts --json
 baseevidence fetch-receipt 41931046 --out data/beacon_response_receipt.json --raw-dir data/raw
 baseevidence audit-variant-batch examples/variant_batch.json --out artifacts/variant-demo
 baseevidence audit-studies data/studies.json --out artifacts/source-audit
-baseevidence audit-coverage examples/coverage.json --out artifacts/count-demo
+baseevidence audit-count-coverage examples/coverage.json --out artifacts/count-demo
+baseevidence audit-coverage --out artifacts/coverage-audit.json
 baseevidence audit-outcomes data/outcomes.json --studies data/studies.json --out artifacts/outcome-audit
 baseevidence audit-plant-addendum data/plant_addendum.json --studies data/studies.json --json
 baseevidence export-desk-receipt --outcomes data/outcomes.json --studies data/studies.json --plant-addendum data/plant_addendum.json --out artifacts/desk-receipt.json
@@ -106,6 +107,21 @@ observation rows, so one study can contribute to several rows. In the bundled
 catalog, 27 of 54 rows have a count. With `--domain adverse_events`, six of
 seven have a count. The seventh records a source-reported no-signal finding
 with an undocumented denominator.
+
+Use `audit-coverage` (read-only; `--outcomes`, `--studies` and
+`--plant-addendum` default to the committed `data/` catalogs and `--out` is an
+append-only file path; without `--out` the deterministic sorted-key JSON goes
+to stdout) for a descriptive `baseevidence-coverage-audit/1` summary:
+per-stage and per-domain observation counts, recorded versus undocumented
+independent-unit denominators, the declared comparison-design and
+endpoint-hierarchy distributions, and plant correction-linkage coverage. It
+emits `descriptive_only: true`, `confirmatory_claim_allowed: false` and
+`risk_of_bias_score_emitted: false`, with no pooled effect size or quality
+score. Blinding and randomization reporting presence is reported only if the
+catalog carries such fields; absent fields stay unknown. The committed
+[coverage-audit snapshot](examples/coverage-audit/report.json) regenerates
+byte-for-byte from the pinned catalogs. The earlier synthetic cell-count demo
+is now `audit-count-coverage`.
 
 Use `audit-plant-addendum [PATH] [--studies data/studies.json] [--json]` to
 validate the additive [plant errata and boundary dataset](data/plant_addendum.json)

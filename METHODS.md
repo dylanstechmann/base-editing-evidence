@@ -42,7 +42,7 @@ metadata only (Manga & Loftus 2025, Ann Hum Genet; Bose et al. 2026,
 Front Genet). The full texts were not reviewed, and no claims from their
 contents are transcribed here.
 
-`audit-coverage` demonstrates a declared nested count chain in the same target
+`audit-count-coverage` demonstrates a declared nested count chain in the same target
 cell population. Whole-population fractions share `target_cells`; conditional
 fractions use the immediately preceding known stage. Counts are integers,
 not read percentages or independently sampled marginal estimates. This formal

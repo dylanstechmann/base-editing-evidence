@@ -48,6 +48,27 @@ optional metadata. Missing numerical values can be represented with JSON null.
   software verification, not new biological evidence or an editor-safety
   claim.
 
+## Continuation verification (2026-11-29, agent-run)
+
+- 87 standard-library unit tests pass (77 baseline plus 10 new coverage-audit
+  tests), Ruff clean (`E4,E7,E9,F,I`, line length 200).
+- `audit-coverage` is now the read-only descriptive coverage audit
+  (`baseevidence-coverage-audit/1`): 23 studies, 54 observations, 27 recorded
+  and 27 undocumented independent-unit counts, six populated stages, eleven
+  domains, and one linked plant correction (PMID 40275090). It emits no
+  pooled effect size, no risk-of-bias score and no confirmatory claim;
+  blinding/randomization reporting stays `not_carried_by_catalog` because the
+  catalog carries no such fields. The earlier synthetic cell-count demo moved
+  to `audit-count-coverage` with unchanged behavior.
+- Pinned inputs unchanged: `data/outcomes.json` SHA-256
+  `aaca627e4df181ced100fe5d3fd7e775390abbb48f182131829234ea2323729f`, the
+  `outcome-domain-rollup/1` output bytes
+  `0373c0861d8019452e34b9c729861c8a0cf29452aaf8359279b133a2dbc26b1d`, the
+  `examples/outcome-audit-reproducible/report.json` snapshot, and all 20
+  provenance receipts (`verify-receipts --json` 20/20). No source cards,
+  outcome records or biological evidence were added; this tranche is
+  descriptive software coverage accounting.
+
 ## Open tranches, in rough value order
 
 1. None remain in the full-text-review category: all ten cards with

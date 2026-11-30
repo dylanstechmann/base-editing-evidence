@@ -108,7 +108,7 @@ class AuditChecks(unittest.TestCase):
             )
 
             with self.assertRaises(SystemExit) as caught:
-                main(["audit-coverage", str(source), "--out", str(output)])
+                main(["audit-count-coverage", str(source), "--out", str(output)])
             self.assertEqual(caught.exception.code, 2)
             self.assertFalse(output.exists())
 
@@ -139,7 +139,7 @@ class AuditChecks(unittest.TestCase):
             out.mkdir()
             (out / "sentinel").write_text("saved")
             with self.assertRaises(SystemExit):
-                main(["audit-coverage",str(ROOT / "examples/coverage.json"),"--out",str(out)])
+                main(["audit-count-coverage",str(ROOT / "examples/coverage.json"),"--out",str(out)])
             self.assertEqual((out / "sentinel").read_text(), "saved")
 
 

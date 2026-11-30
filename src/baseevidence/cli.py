@@ -7,6 +7,7 @@ from pathlib import Path
 from baseevidence import __version__
 from baseevidence.audit import STAGES, coverage, load, study_report, substitution
 from baseevidence.correction import correction
+from baseevidence.coverage_audit import build_coverage_audit
 from baseevidence.fetch import write_receipt
 from baseevidence.outcomes import DESIGNS, DOMAINS, HIERARCHIES, SIGNAL_ROLES, STATUSES, domain_rollup, outcome_report
 from baseevidence.plant_addendum import audit_plant_addendum, export_desk_receipt
@@ -38,7 +39,7 @@ def main(argv=None):
     fetch.add_argument("ext_id")
     fetch.add_argument("--out", required=True)
     fetch.add_argument("--raw-dir", default="data/raw")
-    for command in ("audit-studies", "audit-coverage"):
+    for command in ("audit-studies", "audit-count-coverage"):
         action = actions.add_parser(command)
         action.add_argument("input")
         action.add_argument("--out", required=True)
@@ -61,6 +62,14 @@ def main(argv=None):
                        help="Study catalog JSON path; defaults to data/studies.json")
     plant.add_argument("--json", action="store_true",
                        help="Emit deterministic sorted-key JSON audit summary")
+    coverage_cmd = actions.add_parser(
+        "audit-coverage",
+        help="Descriptive catalog coverage counts, recorded-versus-undocumented denominators, design/hierarchy distributions and plant correction linkage; no risk-of-bias or effect score")
+    coverage_cmd.add_argument("--outcomes", default=None, help="Outcome catalog JSON path; defaults to data/outcomes.json")
+    coverage_cmd.add_argument("--studies", default=None, help="Study catalog JSON path; defaults to data/studies.json")
+    coverage_cmd.add_argument("--plant-addendum", default=None,
+                              help="Plant addendum JSON path; defaults to data/plant_addendum.json when present")
+    coverage_cmd.add_argument("--out", default=None, help="Destination JSON file path (must not already exist)")
     desk = actions.add_parser("export-desk-receipt",
                               help="Export deterministic SHA-256 provenance receipt for Research Desk and cross-repo custody")
     desk.add_argument("--outcomes", required=True, help="Outcome catalog JSON path")
@@ -105,6 +114,25 @@ def main(argv=None):
             summary = audit_plant_addendum(addendum_path, studies_path)
             print(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False))
             return 0
+        if args.command == "audit-coverage":
+            data_dir = Path(__file__).resolve().parents[2] / "data"
+            outcomes_path = Path(args.outcomes) if args.outcomes is not None else data_dir / "outcomes.json"
+            studies_path = Path(args.studies) if args.studies is not None else data_dir / "studies.json"
+            if args.plant_addendum is not None:
+                plant_path = Path(args.plant_addendum)
+            else:
+                candidate = data_dir / "plant_addendum.json"
+                plant_path = candidate if candidate.is_file() else None
+            audit = build_coverage_audit(outcomes_path, studies_path, plant_addendum_path=plant_path)
+            encoded = (json.dumps(audit, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+            if args.out is not None:
+                target = Path(args.out)
+                if target.exists():
+                    raise ValueError(f"Output path already exists; coverage audits are append-only: {target}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(encoded)
+            print(encoded.decode("utf-8"), end="")
+            return 0
         if args.command == "export-desk-receipt":
             receipt = export_desk_receipt(
                 args.outcomes,
@@ -122,7 +150,7 @@ def main(argv=None):
             report = domain_rollup(args.input, args.studies, domain=args.domain)
         elif args.command == "audit-variant-batch":
             report = variant_batch_report(args.input)
-        else:
+        elif args.command == "audit-count-coverage":
             document, digest = load(args.input)
             if document.get("origin") != "synthetic_example":
                 raise ValueError("This demonstration input must declare synthetic_example")
