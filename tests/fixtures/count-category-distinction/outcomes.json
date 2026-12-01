@@ -1,0 +1,53 @@
+{
+  "observations": [
+    {
+      "comparison": "Synthetic between-group comparison",
+      "comparison_design": "between_groups",
+      "domain": "dna_product",
+      "endpoint_hierarchy": "primary",
+      "follow_up": "synthetic single timepoint",
+      "id": "fixture-reported-count",
+      "independent_unit": "synthetic independent units",
+      "limits": "Synthetic fixture record; not biological evidence",
+      "n_independent_units": 4,
+      "outcome": "Synthetic reported count with an explicit independent-unit denominator",
+      "signal_role": "benefit",
+      "source_locator": "Synthetic fixture Table 1",
+      "status": "source_reports_signal",
+      "study_id": "fixture-count-reported"
+    },
+    {
+      "comparison": "Synthetic no-comparator record",
+      "comparison_design": "no_comparator",
+      "domain": "rna_outcomes",
+      "endpoint_hierarchy": "not_stated",
+      "follow_up": "synthetic single timepoint",
+      "id": "fixture-missing-count",
+      "independent_unit": "synthetic independent units",
+      "limits": "Synthetic fixture record; not biological evidence",
+      "n_independent_units": null,
+      "outcome": "Synthetic source-reported outcome whose independent-unit count is not stated",
+      "signal_role": "context",
+      "source_locator": "Synthetic fixture abstract",
+      "status": "source_reports_signal",
+      "study_id": "fixture-count-missing"
+    },
+    {
+      "comparison": "Synthetic no-comparator record",
+      "comparison_design": "no_comparator",
+      "domain": "adverse_events",
+      "endpoint_hierarchy": "not_stated",
+      "follow_up": "synthetic single timepoint",
+      "id": "fixture-reported-no-signal",
+      "independent_unit": "synthetic independent units",
+      "limits": "Synthetic fixture record; not biological evidence",
+      "n_independent_units": null,
+      "outcome": "Synthetic source-reported no-signal safety finding without a stated denominator",
+      "signal_role": "context",
+      "source_locator": "Synthetic fixture safety panel",
+      "status": "source_reports_no_signal",
+      "study_id": "fixture-no-signal"
+    }
+  ],
+  "schema_version": 1
+}

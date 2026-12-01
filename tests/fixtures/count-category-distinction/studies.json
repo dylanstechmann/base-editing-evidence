@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "studies": [
+    {
+      "access_level": "synthetic_fixture",
+      "functional_scope": "Synthetic fixture scope for descriptive counting only",
+      "id": "fixture-count-reported",
+      "intervention_class": "base editing (synthetic fixture)",
+      "limits": "Synthetic fixture record; not biological evidence",
+      "model": "synthetic fixture model",
+      "source_report": "Synthetic fixture card; not a real publication",
+      "source_url": "https://example.invalid/fixtures/count-reported",
+      "stage": "synthetic",
+      "target_tissue": "synthetic tissue",
+      "title": "Synthetic fixture: source-reported independent-unit count"
+    },
+    {
+      "access_level": "synthetic_fixture",
+      "functional_scope": "Synthetic fixture scope for descriptive counting only",
+      "id": "fixture-count-missing",
+      "intervention_class": "base editing (synthetic fixture)",
+      "limits": "Synthetic fixture record; not biological evidence",
+      "model": "synthetic fixture model",
+      "source_report": "Synthetic fixture card; not a real publication",
+      "source_url": "https://example.invalid/fixtures/count-missing",
+      "stage": "synthetic",
+      "target_tissue": "synthetic tissue",
+      "title": "Synthetic fixture: source without a stated denominator"
+    },
+    {
+      "access_level": "synthetic_fixture",
+      "functional_scope": "Synthetic fixture scope for descriptive counting only",
+      "id": "fixture-no-signal",
+      "intervention_class": "base editing (synthetic fixture)",
+      "limits": "Synthetic fixture record; not biological evidence",
+      "model": "synthetic fixture model",
+      "source_report": "Synthetic fixture card; not a real publication",
+      "source_url": "https://example.invalid/fixtures/no-signal",
+      "stage": "synthetic",
+      "target_tissue": "synthetic tissue",
+      "title": "Synthetic fixture: source-reported no-signal finding without a stated denominator"
+    }
+  ]
+}

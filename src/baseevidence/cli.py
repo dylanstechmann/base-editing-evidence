@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from baseevidence import __version__
+from baseevidence.agriculture_rollup import build_agriculture_rollup, encode_agriculture_rollup
 from baseevidence.audit import STAGES, coverage, load, study_report, substitution
 from baseevidence.correction import correction
 from baseevidence.coverage_audit import build_coverage_audit
@@ -65,6 +66,7 @@ def main(argv=None):
     coverage_cmd = actions.add_parser(
         "audit-coverage",
         help="Descriptive catalog coverage counts, recorded-versus-undocumented denominators, design/hierarchy distributions and plant correction linkage; no risk-of-bias or effect score")
+    coverage_cmd.add_argument("input", nargs="?", help="Legacy synthetic count-audit input; use audit-count-coverage for new scripts")
     coverage_cmd.add_argument("--outcomes", default=None, help="Outcome catalog JSON path; defaults to data/outcomes.json")
     coverage_cmd.add_argument("--studies", default=None, help="Study catalog JSON path; defaults to data/studies.json")
     coverage_cmd.add_argument("--plant-addendum", default=None,
@@ -76,7 +78,20 @@ def main(argv=None):
     desk.add_argument("--studies", required=True, help="Study catalog JSON path")
     desk.add_argument("--plant-addendum", default=None, help="Optional plant addendum JSON path")
     desk.add_argument("--out", required=True, help="Destination JSON file path (must not already exist)")
+    agriculture = actions.add_parser(
+        "audit-plant-agriculture",
+        help="Read-only plant/agriculture catalog rollup: plant study and observation counts, denominator gaps and link-only cross-repo context; no agronomic or field-efficacy claim")
+    agriculture.add_argument("--outcomes", default=None, help="Outcome catalog JSON path; defaults to data/outcomes.json")
+    agriculture.add_argument("--studies", default=None, help="Study catalog JSON path; defaults to data/studies.json")
+    agriculture.add_argument("--plant-addendum", default=None,
+                             help="Plant addendum JSON path; defaults to data/plant_addendum.json when present")
+    agriculture.add_argument("--out", required=True, help="Destination directory (must not already exist); writes report.json")
     args = parser.parse_args(argv)
+    if args.command == "audit-coverage" and args.input is not None:
+        if args.out is None:
+            parser.error("legacy audit-coverage INPUT requires --out")
+        if any(value is not None for value in (args.outcomes, args.studies, args.plant_addendum)):
+            parser.error("legacy audit-coverage INPUT cannot be combined with catalog options")
     try:
         if args.command == "change-class":
             print(substitution(args.ref, args.alt, coordinate_system=args.coordinate_system))
@@ -114,7 +129,23 @@ def main(argv=None):
             summary = audit_plant_addendum(addendum_path, studies_path)
             print(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False))
             return 0
-        if args.command == "audit-coverage":
+        if args.command == "audit-plant-agriculture":
+            data_dir = Path(__file__).resolve().parents[2] / "data"
+            outcomes_path = Path(args.outcomes) if args.outcomes is not None else data_dir / "outcomes.json"
+            studies_path = Path(args.studies) if args.studies is not None else data_dir / "studies.json"
+            if args.plant_addendum is not None:
+                plant_path = Path(args.plant_addendum)
+            else:
+                candidate = data_dir / "plant_addendum.json"
+                plant_path = candidate if candidate.is_file() else None
+            report = build_agriculture_rollup(outcomes_path, studies_path, plant_addendum_path=plant_path)
+            encoded = encode_agriculture_rollup(report)
+            output = Path(args.out)
+            output.mkdir(parents=True, exist_ok=False)
+            (output / "report.json").write_bytes(encoded)
+            print(encoded.decode("utf-8"), end="")
+            return 0
+        if args.command == "audit-coverage" and args.input is None:
             data_dir = Path(__file__).resolve().parents[2] / "data"
             outcomes_path = Path(args.outcomes) if args.outcomes is not None else data_dir / "outcomes.json"
             studies_path = Path(args.studies) if args.studies is not None else data_dir / "studies.json"
@@ -150,7 +181,7 @@ def main(argv=None):
             report = domain_rollup(args.input, args.studies, domain=args.domain)
         elif args.command == "audit-variant-batch":
             report = variant_batch_report(args.input)
-        elif args.command == "audit-count-coverage":
+        elif args.command in ("audit-count-coverage", "audit-coverage"):
             document, digest = load(args.input)
             if document.get("origin") != "synthetic_example":
                 raise ValueError("This demonstration input must declare synthetic_example")

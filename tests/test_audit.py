@@ -133,6 +133,22 @@ class AuditChecks(unittest.TestCase):
             self.assertEqual(document, {"target_cells": 100})
             self.assertEqual(digest, hashlib.sha256(raw).hexdigest())
 
+    def test_legacy_coverage_command_matches_named_count_audit(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as directory:
+            old_out = Path(directory) / "old"
+            new_out = Path(directory) / "new"
+            source = str(ROOT / "examples/coverage.json")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["audit-coverage", source, "--out", str(old_out)]), 0)
+                self.assertEqual(main(["audit-count-coverage", source, "--out", str(new_out)]), 0)
+            self.assertEqual((old_out / "report.json").read_bytes(), (new_out / "report.json").read_bytes())
+            with contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    main(["audit-coverage", source, "--outcomes", "other.json", "--out", str(Path(directory) / "bad")])
+            self.assertFalse((Path(directory) / "bad").exists())
+
     def test_existing_output_is_preserved(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / "output"
