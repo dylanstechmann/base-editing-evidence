@@ -2,3 +2,10 @@
 data/studies.json text eol=lf
 data/outcomes.json text eol=lf
 examples/outcome-audit-reproducible/report.json text eol=lf
+
+# Receipt verification hashes the archived bytes. Keep Git checkouts portable.
+data/*receipt*.json text eol=lf
+data/plant_addendum.json text eol=lf
+examples/coverage-audit/report.json text eol=lf
+examples/plant-agriculture-rollup/report.json text eol=lf
+data/raw/** -text

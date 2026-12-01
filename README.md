@@ -121,7 +121,9 @@ score. Blinding and randomization reporting presence is reported only if the
 catalog carries such fields; absent fields stay unknown. The committed
 [coverage-audit snapshot](examples/coverage-audit/report.json) regenerates
 byte-for-byte from the pinned catalogs. The earlier synthetic cell-count demo
-is now `audit-count-coverage`.
+is also available as `audit-count-coverage`. The legacy positional
+`audit-coverage INPUT --out DIRECTORY` remains supported for the synthetic
+count audit. Use the option-only form for catalog coverage.
 
 Use `audit-plant-addendum [PATH] [--studies data/studies.json] [--json]` to
 validate the additive [plant errata and boundary dataset](data/plant_addendum.json)
@@ -133,6 +135,19 @@ files. It links the 2025 Nature Biotechnology author correction to Zong et al.
 and explicit separation from environmental-control models
 (`substitutes_for_environmental_control: false`,
 `guide_design_or_protocol_provided: false`).
+
+Use `audit-plant-agriculture --out DIRECTORY` to write an append-only
+`baseevidence-plant-agriculture-rollup/1` summary of the three `plant`-stage
+study cards, their source-linked observations and the addendum denominator
+gaps. It keeps a source-reported count, an undocumented denominator and a
+source-reported no-signal finding as distinct categories, never coerces a
+missing denominator to zero, carries the cross-repository linkage to
+`rural-florida-agriculture` and `uniStemCourseSimulators` as link-only
+identifiers, and emits `descriptive_only: true`,
+`confirmatory_claim_allowed: false` and
+`agronomic_or_field_efficacy_established: false`. The committed
+[plant-agriculture rollup snapshot](examples/plant-agriculture-rollup/report.json)
+is byte-stable for downstream Research Desk card vendoring.
 
 Use `export-desk-receipt --outcomes data/outcomes.json --studies data/studies.json [--plant-addendum data/plant_addendum.json] --out PATH`
 to write an append-only, deterministic `baseevidence-desk-receipt/1` provenance

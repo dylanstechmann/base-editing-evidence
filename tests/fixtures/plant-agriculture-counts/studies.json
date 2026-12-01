@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "studies": [
+    {
+      "access_level": "synthetic_fixture",
+      "functional_scope": "Synthetic fixture scope for descriptive plant count categories only",
+      "id": "fixture-plant-count-reported",
+      "intervention_class": "base editing (synthetic fixture)",
+      "limits": "Synthetic fixture record; not biological, agronomic or field evidence",
+      "model": "synthetic plant fixture model",
+      "source_report": "Synthetic fixture card; not a real publication",
+      "source_url": "https://example.invalid/fixtures/plant-count-reported",
+      "stage": "plant",
+      "target_tissue": "synthetic plant tissue",
+      "title": "Synthetic fixture: plant source with a reported independent-unit count"
+    },
+    {
+      "access_level": "synthetic_fixture",
+      "functional_scope": "Synthetic fixture scope for descriptive plant count categories only",
+      "id": "fixture-plant-count-missing",
+      "intervention_class": "base editing (synthetic fixture)",
+      "limits": "Synthetic fixture record; not biological, agronomic or field evidence",
+      "model": "synthetic plant fixture model",
+      "source_report": "Synthetic fixture card; not a real publication",
+      "source_url": "https://example.invalid/fixtures/plant-count-missing",
+      "stage": "plant",
+      "target_tissue": "synthetic plant tissue",
+      "title": "Synthetic fixture: plant source without a stated denominator"
+    },
+    {
+      "access_level": "synthetic_fixture",
+      "functional_scope": "Synthetic fixture scope for descriptive plant count categories only",
+      "id": "fixture-plant-no-signal",
+      "intervention_class": "base editing (synthetic fixture)",
+      "limits": "Synthetic fixture record; not biological, agronomic or field evidence",
+      "model": "synthetic plant fixture model",
+      "source_report": "Synthetic fixture card; not a real publication",
+      "source_url": "https://example.invalid/fixtures/plant-no-signal",
+      "stage": "plant",
+      "target_tissue": "synthetic plant tissue",
+      "title": "Synthetic fixture: plant source reporting no signal without a stated denominator"
+    }
+  ]
+}
