@@ -8,4 +8,5 @@ data/*receipt*.json text eol=lf
 data/plant_addendum.json text eol=lf
 examples/coverage-audit/report.json text eol=lf
 examples/plant-agriculture-rollup/report.json text eol=lf
+examples/settlement-001/*.json text eol=lf
 data/raw/** -text

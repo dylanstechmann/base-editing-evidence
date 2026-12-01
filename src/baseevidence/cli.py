@@ -13,6 +13,11 @@ from baseevidence.fetch import write_receipt
 from baseevidence.outcomes import DESIGNS, DOMAINS, HIERARCHIES, SIGNAL_ROLES, STATUSES, domain_rollup, outcome_report
 from baseevidence.plant_addendum import audit_plant_addendum, export_desk_receipt
 from baseevidence.receipts import verification_summary, verify_receipts
+from baseevidence.settlement import (
+    build_settlement_contribution,
+    encode_settlement_contribution,
+    write_settlement_contribution,
+)
 from baseevidence.variants import variant_batch_report
 
 
@@ -86,6 +91,23 @@ def main(argv=None):
     agriculture.add_argument("--plant-addendum", default=None,
                              help="Plant addendum JSON path; defaults to data/plant_addendum.json when present")
     agriculture.add_argument("--out", required=True, help="Destination directory (must not already exist); writes report.json")
+    settlement = actions.add_parser(
+        "emit-settlement",
+        help="Emit deterministic synthetic settlement-contribution/1 JSON grounded in the plant-agriculture evidence rollup; evidence-only, no deployment claims")
+    settlement.add_argument("--scenario", default=None,
+                            help="Settlement scenario JSON path; defaults to examples/settlement-001/scenario.json")
+    settlement.add_argument("--outcomes", default=None,
+                            help="Outcome catalog JSON path; defaults to data/outcomes.json")
+    settlement.add_argument("--studies", default=None,
+                            help="Study catalog JSON path; defaults to data/studies.json")
+    settlement.add_argument("--plant-addendum", default=None,
+                            help="Plant addendum JSON path; defaults to data/plant_addendum.json when present")
+    settlement.add_argument("--rollup-report", default=None,
+                            help="Plant-agriculture rollup JSON path; defaults to examples/plant-agriculture-rollup/report.json for byte-exact cross-verification")
+    settlement.add_argument("--site", default=None,
+                            help="Target settlement site; defaults to scenario.default_site")
+    settlement.add_argument("--out", default=None,
+                            help="Destination JSON file path (must not already exist; omits file write when omitted)")
     args = parser.parse_args(argv)
     if args.command == "audit-coverage" and args.input is not None:
         if args.out is None:
@@ -143,6 +165,45 @@ def main(argv=None):
             output = Path(args.out)
             output.mkdir(parents=True, exist_ok=False)
             (output / "report.json").write_bytes(encoded)
+            print(encoded.decode("utf-8"), end="")
+            return 0
+        if args.command == "emit-settlement":
+            repo_root = Path(__file__).resolve().parents[2]
+            data_dir = repo_root / "data"
+            scenario_path = Path(args.scenario) if args.scenario is not None else repo_root / "examples/settlement-001/scenario.json"
+            explicit_catalogs = any(value is not None for value in (args.outcomes, args.studies, args.plant_addendum))
+            if args.rollup_report is not None and not explicit_catalogs:
+                outcomes_path = None
+                studies_path = None
+                plant_path = None
+                rollup_path = Path(args.rollup_report)
+            else:
+                outcomes_path = Path(args.outcomes) if args.outcomes is not None else data_dir / "outcomes.json"
+                studies_path = Path(args.studies) if args.studies is not None else data_dir / "studies.json"
+                if args.plant_addendum is not None:
+                    plant_path = Path(args.plant_addendum)
+                else:
+                    candidate = data_dir / "plant_addendum.json"
+                    plant_path = candidate if candidate.is_file() else None
+                if args.rollup_report is not None:
+                    rollup_path = Path(args.rollup_report)
+                elif not explicit_catalogs:
+                    default_rollup = repo_root / "examples/plant-agriculture-rollup/report.json"
+                    rollup_path = default_rollup if default_rollup.is_file() else None
+                else:
+                    rollup_path = None
+            contribution = build_settlement_contribution(
+                scenario_path,
+                outcomes_path=outcomes_path,
+                studies_path=studies_path,
+                plant_addendum_path=plant_path,
+                rollup_report_path=rollup_path,
+                site=args.site,
+            )
+            if args.out is not None:
+                encoded = write_settlement_contribution(contribution, args.out)
+            else:
+                encoded = encode_settlement_contribution(contribution)
             print(encoded.decode("utf-8"), end="")
             return 0
         if args.command == "audit-coverage" and args.input is None:

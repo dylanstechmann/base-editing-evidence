@@ -54,6 +54,7 @@ baseevidence audit-coverage --out artifacts/coverage-audit.json
 baseevidence audit-outcomes data/outcomes.json --studies data/studies.json --out artifacts/outcome-audit
 baseevidence audit-plant-addendum data/plant_addendum.json --studies data/studies.json --json
 baseevidence export-desk-receipt --outcomes data/outcomes.json --studies data/studies.json --plant-addendum data/plant_addendum.json --out artifacts/desk-receipt.json
+baseevidence emit-settlement --scenario examples/settlement-001/scenario.json --out artifacts/settlement-contribution.json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
@@ -155,6 +156,15 @@ receipt pinning input SHA-256 digests, the `outcome-domain-rollup/1` digest,
 structural receipt totals, summary counts, and explicit epistemic boundaries
 (`scientific_review: "not_established_by_this_tool"`) for Research Desk and
 cross-repository receipt-custody checks.
+
+Use `emit-settlement [--scenario examples/settlement-001/scenario.json] [--out PATH]`
+to emit the deterministic, synthetic `settlement-contribution/1` ledger entry
+for the `gene-editing-evidence` zone grounded in the pinned
+[plant-agriculture rollup snapshot](examples/plant-agriculture-rollup/report.json)
+via `crop_trait_evidence_handoff`. All nine physical and labor resources stay
+honestly `not_assessed` (`null`), `BG-001..015` stay UNRESOLVED, and
+`sustainability` stays `not_assessed`. See [docs/settlement-001.md](docs/settlement-001.md)
+and [examples/settlement-001/contribution.json](examples/settlement-001/contribution.json).
 
 Signal roles now distinguish benefit, harm, context and unclear observations.
 A detected RNA off-target signal is not a benefit, and no detected serious
