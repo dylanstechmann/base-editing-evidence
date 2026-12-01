@@ -1,0 +1,496 @@
+{
+  "agronomic_or_field_efficacy_established": false,
+  "catalog_baseline": {
+    "addendum_entries": 3,
+    "catalog_gravity_context": "terrestrial_1g_laboratory_and_methods_abstracts_only",
+    "correction_links": 1,
+    "correction_pmids": [
+      "40275090"
+    ],
+    "count_categories": {
+      "missing_count": 3,
+      "reported_count": 0,
+      "reported_no_signal": 0
+    },
+    "cross_repo_repositories": [
+      "habitat-resource-sandbox",
+      "rural-florida-agriculture",
+      "uniStemCourseSimulators"
+    ],
+    "denominator_gap_count_fields_documented": 0,
+    "denominator_gap_count_fields_undocumented": 12,
+    "plant_observations": 3,
+    "plant_studies": 3,
+    "plant_studies_with_correction_link": [
+      "plant-cbe-2017"
+    ],
+    "plant_study_ids": [
+      "plant-cbe-2017",
+      "plant-cbe-offtargets-2019",
+      "rice-seedcoat-cbe-2021"
+    ]
+  },
+  "causal_effect_estimated": false,
+  "confirmatory_claim_allowed": false,
+  "correction_text_fetched_locally": false,
+  "deferred_sites": [
+    {
+      "boundary_ref": "examples/spaceship-concept-boundary.json",
+      "reason": "Integrated deep-space transit remains deferred pending the five physical ledgers recorded in examples/spaceship-concept-boundary.json.",
+      "site_id": "deep-space-ship",
+      "status": "deferred"
+    }
+  ],
+  "descriptive_only": true,
+  "full_text_review_performed": false,
+  "functional_rescue_inferred": false,
+  "guide_design_or_protocol_provided": false,
+  "human_clinical_transfer_established": false,
+  "limits": [
+    "Descriptive multi-site crop-trait evidence gap audit only; no clinical, biological, agronomic, yield, field-efficacy, or environmental-control readiness is established.",
+    "A count of zero cataloged studies covering a site's physical stressors reflects only the committed catalog scope and never implies absence of external literature or zero biological risk.",
+    "Undocumented denominators and addendum gap fields remain null/undocumented and are never coerced to zero or treated as independent samples.",
+    "Plant catalog records remain abstract-only indexed metadata; full texts and the linked 2025 Nature Biotechnology author correction (PMID 40275090) were not fetched or reassessed locally.",
+    "Zero guide RNA designs, PAM targets, transformation protocols, or dosing instructions are provided (guide_design_or_protocol_provided=false).",
+    "BG-001..015 remain UNRESOLVED, sustainability remains not_assessed across all 7 sites, and integrated deep-space-ship remains deferred."
+  ],
+  "missing_denominators_coerced_to_zero": false,
+  "provenance": {
+    "inputs": {
+      "outcomes_sha256": "aaca627e4df181ced100fe5d3fd7e775390abbb48f182131829234ea2323729f",
+      "plant_addendum_sha256": "bffc1c0e10a1daa4ee3d374d4dacef9c87bcde2fa93da81ac6663b0994917880",
+      "studies_sha256": "1ab4ad29c47f7001cd88eddfed709a8286f6b9ed00764d05bd961486cd98fb58"
+    },
+    "rollup_schema": "baseevidence-plant-agriculture-rollup/1",
+    "rollup_sha256": "33c218d1abbd2c7f30a800bf0a78c8cfe6cb5cb39ebc21b159fbdb97debf8e1e",
+    "rollup_source_ref": "examples/plant-agriculture-rollup/report.json"
+  },
+  "risk_of_bias_score_emitted": false,
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "baseevidence-site-evidence-gaps/1",
+  "sites": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Terrestrial 1.0 g enclosed subsurface site where base-editing-evidence provides an evidence-only literature audit boundary for crop_trait_evidence; catalog records stay abstract-only terrestrial lab/methods summaries with zero enclosed-LED/humidity agronomic trials, and all 9 physical/labor resources stay honestly not_assessed.",
+      "atmosphere_mode": "terrestrial_subsurface_enclosed",
+      "boundary_flags": {
+        "agronomic_or_field_efficacy_established": false,
+        "confirmatory_claim_allowed": false,
+        "descriptive_only": true,
+        "guide_design_or_protocol_provided": false,
+        "substitutes_for_environmental_control": false
+      },
+      "catalog_coverage": {
+        "addendum_undocumented_denominator_gap_fields": 12,
+        "catalog_observations_missing_count": 3,
+        "catalog_observations_reported_count": 0,
+        "catalog_observations_reported_no_signal": 0,
+        "catalog_plant_studies_evaluated": 3,
+        "catalog_studies_covering_site_stressors": 0,
+        "external_literature_exhaustiveness": "not_assessed",
+        "linked_correction_unfetched_pmids": [
+          "40275090"
+        ],
+        "stressor_coverage_status": "no_catalog_study_covers_site_stressors"
+      },
+      "crop_production_context": "crewed_controlled_environment_interest",
+      "evidence_gaps": [
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "controlled_environment_photobiology",
+          "description": "Cataloged plant studies report protoplast/T0 conversion, rice whole-genome off-target screening, and a seed-coat methods abstract without enclosed LED spectral-regime or multi-generation chamber yield trials.",
+          "gap_id": "earth-subsurface-led-photobiology",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "data/plant_addendum.json",
+          "category": "humidity_and_microbiome_stress",
+          "description": "Closed-loop subsurface humidity, vapor-pressure deficit, and confined pathogen/microbiome loads on edited crop lines are unassessed in this catalog and never substitute for HVAC or environmental-control engineering.",
+          "gap_id": "earth-subsurface-closed-humidity",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "catalog_denominator_and_errata_gap",
+          "description": "Baseline plant catalog remains abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (0 documented; null fields never coerced to zero); linked author correction PMID 40275090 remains unfetched locally.",
+          "gap_id": "earth-subsurface-catalog-denominators-and-errata",
+          "status": "unassessed_in_catalog"
+        }
+      ],
+      "gravity_g": 1.0,
+      "resupply_mode": "local_and_surface_optional",
+      "site_id": "earth-subsurface",
+      "site_stressors": [
+        "artificial_led_photobiology",
+        "closed_loop_humidity_and_pathogen_load",
+        "confined_root_zone_and_media_recycling"
+      ],
+      "stress_envelope_label": "enclosed LED photobiology, closed-loop humidity, and confined root-zone media",
+      "tier": "priority_integrated",
+      "title": "Earth Subsurface Bunker"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Terrestrial 1.0 g pressurized subsea habitat with high-humidity closed-loop atmosphere and interruptible surface umbilical; evidence desk supplies only abstract-only terrestrial sequence-conversion records with unassessed high-humidity closed-loop crop transfer, and all 9 physical/labor resources stay honestly not_assessed.",
+      "atmosphere_mode": "pressurized_subsea_umbilical",
+      "boundary_flags": {
+        "agronomic_or_field_efficacy_established": false,
+        "confirmatory_claim_allowed": false,
+        "descriptive_only": true,
+        "guide_design_or_protocol_provided": false,
+        "substitutes_for_environmental_control": false
+      },
+      "catalog_coverage": {
+        "addendum_undocumented_denominator_gap_fields": 12,
+        "catalog_observations_missing_count": 3,
+        "catalog_observations_reported_count": 0,
+        "catalog_observations_reported_no_signal": 0,
+        "catalog_plant_studies_evaluated": 3,
+        "catalog_studies_covering_site_stressors": 0,
+        "external_literature_exhaustiveness": "not_assessed",
+        "linked_correction_unfetched_pmids": [
+          "40275090"
+        ],
+        "stressor_coverage_status": "no_catalog_study_covers_site_stressors"
+      },
+      "crop_production_context": "crewed_controlled_environment_interest",
+      "evidence_gaps": [
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "closed_loop_humidity_and_pressure",
+          "description": "No cataloged plant study tests crop survival, stomatal gas exchange, or multi-generation trait stability under pressurized subsea high-humidity closed-loop conditions.",
+          "gap_id": "earth-underwater-high-humidity-closed-loop",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "data/plant_addendum.json",
+          "category": "environmental_control_separation",
+          "description": "Sequence-level plant base-editing records provide zero mitigation evidence for subsea umbilical power, dehumidification, or water interruptions (substitutes_for_environmental_control=false).",
+          "gap_id": "earth-underwater-umbilical-outage",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "catalog_denominator_and_errata_gap",
+          "description": "Baseline plant catalog remains abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (0 documented; null fields never coerced to zero); linked author correction PMID 40275090 remains unfetched locally.",
+          "gap_id": "earth-underwater-catalog-denominators-and-errata",
+          "status": "unassessed_in_catalog"
+        }
+      ],
+      "gravity_g": 1.0,
+      "resupply_mode": "surface_umbilical_interruptible",
+      "site_id": "earth-underwater",
+      "site_stressors": [
+        "high_humidity_closed_loop_atmosphere",
+        "pressurized_subsea_condensation_and_gas_exchange",
+        "surface_umbilical_power_and_water_interruption"
+      ],
+      "stress_envelope_label": "high-humidity closed-loop subsea atmosphere and interruptible umbilical utilities",
+      "tier": "comparative_exploration",
+      "title": "Earth Underwater Habitat"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Martian 0.38 g subsurface habitat facing regolith perchlorates, ionizing radiation, and infrequent transfer windows; terrestrial 1.0 g protoplast/T0 base-editing abstracts do not cover Martian gravity, perchlorate toxicity, or radiation DNA-damage interaction, and all 9 physical/labor resources stay honestly not_assessed.",
+      "atmosphere_mode": "pressurized_thin_co2_external",
+      "boundary_flags": {
+        "agronomic_or_field_efficacy_established": false,
+        "confirmatory_claim_allowed": false,
+        "descriptive_only": true,
+        "guide_design_or_protocol_provided": false,
+        "substitutes_for_environmental_control": false
+      },
+      "catalog_coverage": {
+        "addendum_undocumented_denominator_gap_fields": 12,
+        "catalog_observations_missing_count": 3,
+        "catalog_observations_reported_count": 0,
+        "catalog_observations_reported_no_signal": 0,
+        "catalog_plant_studies_evaluated": 3,
+        "catalog_studies_covering_site_stressors": 0,
+        "external_literature_exhaustiveness": "not_assessed",
+        "linked_correction_unfetched_pmids": [
+          "40275090"
+        ],
+        "stressor_coverage_status": "no_catalog_study_covers_site_stressors"
+      },
+      "crop_production_context": "crewed_controlled_environment_interest",
+      "evidence_gaps": [
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "regolith_perchlorate_toxicity",
+          "description": "Catalog contains zero plant base-editing or agronomic studies evaluating regolith perchlorate toxicity, substrate salinity, or nutrient leaching in edited crop lines.",
+          "gap_id": "mars-subsurface-perchlorate-substrate",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "data/plant_addendum.json",
+          "category": "partial_gravity_and_radiation_interaction",
+          "description": "Terrestrial 1.0 g catalog abstracts provide no evidence on 0.38 g tissue-culture regeneration, seed fertility, or interactions between Martian ionizing radiation and base-editor off-target mutation load.",
+          "gap_id": "mars-subsurface-radiation-and-038g",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "catalog_denominator_and_errata_gap",
+          "description": "Baseline plant catalog remains abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (0 documented; null fields never coerced to zero); linked author correction PMID 40275090 remains unfetched locally.",
+          "gap_id": "mars-subsurface-catalog-denominators-and-errata",
+          "status": "unassessed_in_catalog"
+        }
+      ],
+      "gravity_g": 0.38,
+      "resupply_mode": "infrequent_transfer_window",
+      "site_id": "mars-subsurface",
+      "site_stressors": [
+        "ionizing_cosmic_and_solar_radiation",
+        "martian_regolith_perchlorates_and_salinity",
+        "partial_gravity_0_38g"
+      ],
+      "stress_envelope_label": "0.38 g partial gravity, Martian regolith perchlorates, and ionizing radiation",
+      "tier": "priority_integrated",
+      "title": "Mars Subsurface Habitat"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Lunar 0.165 g subsurface habitat with cosmic radiation exposure and lunar regolith substrate constraints; terrestrial 1.0 g plant base-editing abstracts provide zero low-gravity, cosmic-radiation, or regolith crop-trait evidence, and all 9 physical/labor resources stay honestly not_assessed.",
+      "atmosphere_mode": "pressurized_vacuum_external",
+      "boundary_flags": {
+        "agronomic_or_field_efficacy_established": false,
+        "confirmatory_claim_allowed": false,
+        "descriptive_only": true,
+        "guide_design_or_protocol_provided": false,
+        "substitutes_for_environmental_control": false
+      },
+      "catalog_coverage": {
+        "addendum_undocumented_denominator_gap_fields": 12,
+        "catalog_observations_missing_count": 3,
+        "catalog_observations_reported_count": 0,
+        "catalog_observations_reported_no_signal": 0,
+        "catalog_plant_studies_evaluated": 3,
+        "catalog_studies_covering_site_stressors": 0,
+        "external_literature_exhaustiveness": "not_assessed",
+        "linked_correction_unfetched_pmids": [
+          "40275090"
+        ],
+        "stressor_coverage_status": "no_catalog_study_covers_site_stressors"
+      },
+      "crop_production_context": "crewed_controlled_environment_interest",
+      "evidence_gaps": [
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "low_gravity_development_and_regeneration",
+          "description": "No cataloged terrestrial 1.0 g plant study evaluates 0.165 g root fluid transport, callus regeneration efficiency, or multi-generation progeny stability.",
+          "gap_id": "moon-subsurface-low-gravity",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "data/plant_addendum.json",
+          "category": "cosmic_radiation_and_lunar_regolith",
+          "description": "Catalog documents neither lunar-regolith crop growth nor interaction between chronic cosmic radiation and genome-wide CBE C-to-T off-target variants reported in rice (plant-cbe-offtargets-2019).",
+          "gap_id": "moon-subsurface-cosmic-radiation-and-regolith",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "catalog_denominator_and_errata_gap",
+          "description": "Baseline plant catalog remains abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (0 documented; null fields never coerced to zero); linked author correction PMID 40275090 remains unfetched locally.",
+          "gap_id": "moon-subsurface-catalog-denominators-and-errata",
+          "status": "unassessed_in_catalog"
+        }
+      ],
+      "gravity_g": 0.165,
+      "resupply_mode": "periodic_orbital_resupply",
+      "site_id": "moon-subsurface",
+      "site_stressors": [
+        "cosmic_radiation_and_dna_damage_interaction",
+        "low_gravity_0_165g",
+        "lunar_regolith_substrate_and_nutrient_scarcity"
+      ],
+      "stress_envelope_label": "0.165 g low gravity, cosmic radiation, and lunar regolith",
+      "tier": "priority_integrated",
+      "title": "Moon Subsurface Habitat"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Microgravity (0.0 g) pressurized orbital station with ionizing radiation and strict mass/volume constraints; terrestrial 1.0 g plant base-editing abstracts contain zero microgravity or orbital-radiation crop studies, and all 9 physical/labor resources stay honestly not_assessed.",
+      "atmosphere_mode": "pressurized_microgravity",
+      "boundary_flags": {
+        "agronomic_or_field_efficacy_established": false,
+        "confirmatory_claim_allowed": false,
+        "descriptive_only": true,
+        "guide_design_or_protocol_provided": false,
+        "substitutes_for_environmental_control": false
+      },
+      "catalog_coverage": {
+        "addendum_undocumented_denominator_gap_fields": 12,
+        "catalog_observations_missing_count": 3,
+        "catalog_observations_reported_count": 0,
+        "catalog_observations_reported_no_signal": 0,
+        "catalog_plant_studies_evaluated": 3,
+        "catalog_studies_covering_site_stressors": 0,
+        "external_literature_exhaustiveness": "not_assessed",
+        "linked_correction_unfetched_pmids": [
+          "40275090"
+        ],
+        "stressor_coverage_status": "no_catalog_study_covers_site_stressors"
+      },
+      "crop_production_context": "crewed_controlled_environment_interest",
+      "evidence_gaps": [
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "microgravity_root_and_regeneration",
+          "description": "No cataloged plant base-editing study tests 0.0 g capillary root-zone watering, microgravity tissue-culture regeneration, or multi-generation orbital seed production.",
+          "gap_id": "orbital-station-microgravity",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "data/plant_addendum.json",
+          "category": "orbital_radiation_mutagenesis_interaction",
+          "description": "Ionizing orbital radiation background and its interaction with base-editor off-target or somaclonal variants (plant-cbe-offtargets-2019) are unassessed in this catalog.",
+          "gap_id": "orbital-station-ionizing-radiation",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "catalog_denominator_and_errata_gap",
+          "description": "Baseline plant catalog remains abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (0 documented; null fields never coerced to zero); linked author correction PMID 40275090 remains unfetched locally.",
+          "gap_id": "orbital-station-catalog-denominators-and-errata",
+          "status": "unassessed_in_catalog"
+        }
+      ],
+      "gravity_g": 0.0,
+      "resupply_mode": "periodic_cargo_vehicle",
+      "site_id": "orbital-station",
+      "site_stressors": [
+        "ionizing_orbital_radiation",
+        "microgravity_0g_fluid_and_root_transport",
+        "strict_closed_loop_mass_and_volume_envelope"
+      ],
+      "stress_envelope_label": "0.0 g microgravity and ionizing orbital radiation",
+      "tier": "comparative_exploration",
+      "title": "ISS-Like Orbital Station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Uncrewed or periodically tended microgravity satellite platform with zero resident dietary demand and no agricultural production zone; crop_trait_evidence handoff is not_applicable here and all 9 physical/labor resources stay honestly not_assessed.",
+      "atmosphere_mode": "uncrewed_or_tended_microgravity",
+      "boundary_flags": {
+        "agronomic_or_field_efficacy_established": false,
+        "confirmatory_claim_allowed": false,
+        "descriptive_only": true,
+        "guide_design_or_protocol_provided": false,
+        "substitutes_for_environmental_control": false
+      },
+      "catalog_coverage": {
+        "addendum_undocumented_denominator_gap_fields": 12,
+        "catalog_observations_missing_count": 3,
+        "catalog_observations_reported_count": 0,
+        "catalog_observations_reported_no_signal": 0,
+        "catalog_plant_studies_evaluated": 3,
+        "catalog_studies_covering_site_stressors": 0,
+        "external_literature_exhaustiveness": "not_assessed",
+        "linked_correction_unfetched_pmids": [
+          "40275090"
+        ],
+        "stressor_coverage_status": "not_applicable_uncrewed"
+      },
+      "crop_production_context": "uncrewed_no_crop_production",
+      "evidence_gaps": [
+        {
+          "catalog_limit_ref": "examples/settlement-002/scenario.json",
+          "category": "site_scope_exclusion",
+          "description": "Uncrewed or periodically tended satellite platform has no resident food-crop production zone; crop_trait_evidence is marked not_applicable and no agronomic editing requirement is imputed.",
+          "gap_id": "satellite-platform-uncrewed-non-applicable",
+          "status": "not_applicable_uncrewed"
+        }
+      ],
+      "gravity_g": 0.0,
+      "resupply_mode": "eclipse_cycling_minimal_resupply",
+      "site_id": "satellite-platform",
+      "site_stressors": [
+        "eclipse_power_cycling_and_thermal_swings",
+        "microgravity_0g_uncrewed_platform"
+      ],
+      "stress_envelope_label": "uncrewed/tended microgravity satellite platform (no resident crop production)",
+      "tier": "comparative_exploration",
+      "title": "Uncrewed / Tended Satellite Platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "High-altitude 1.0 g site exposed to elevated UV radiation, wind shear, and intermittent atmospheric condensation; terrestrial lab/methods-chapter plant base-editing abstracts provide zero high-altitude UV/wind agronomic evidence, and all 9 physical/labor resources stay honestly not_assessed.",
+      "atmosphere_mode": "high_altitude_wind_condensation",
+      "boundary_flags": {
+        "agronomic_or_field_efficacy_established": false,
+        "confirmatory_claim_allowed": false,
+        "descriptive_only": true,
+        "guide_design_or_protocol_provided": false,
+        "substitutes_for_environmental_control": false
+      },
+      "catalog_coverage": {
+        "addendum_undocumented_denominator_gap_fields": 12,
+        "catalog_observations_missing_count": 3,
+        "catalog_observations_reported_count": 0,
+        "catalog_observations_reported_no_signal": 0,
+        "catalog_plant_studies_evaluated": 3,
+        "catalog_studies_covering_site_stressors": 0,
+        "external_literature_exhaustiveness": "not_assessed",
+        "linked_correction_unfetched_pmids": [
+          "40275090"
+        ],
+        "stressor_coverage_status": "no_catalog_study_covers_site_stressors"
+      },
+      "crop_production_context": "crewed_controlled_environment_interest",
+      "evidence_gaps": [
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "high_altitude_uv_and_wind_stress",
+          "description": "No cataloged plant base-editing study evaluates elevated high-altitude UV photostress, wind mechanical loading, or multi-season field-line stability in edited crops.",
+          "gap_id": "sky-island-high-altitude-uv-wind",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "data/plant_addendum.json",
+          "category": "environmental_control_separation",
+          "description": "Intermittent atmospheric-condensation water supply and wind-generation lulls remain environmental-control engineering constraints; sequence-conversion records never replace water storage or enclosure engineering (substitutes_for_environmental_control=false).",
+          "gap_id": "sky-island-condensation-intermittency",
+          "status": "unassessed_in_catalog"
+        },
+        {
+          "catalog_limit_ref": "examples/plant-agriculture-rollup/report.json",
+          "category": "catalog_denominator_and_errata_gap",
+          "description": "Baseline plant catalog remains abstract-only and denominator-limited: 3/3 observations in missing_count (0 reported_count, 0 reported_no_signal), 12 undocumented addendum denominator-gap count fields (0 documented; null fields never coerced to zero); linked author correction PMID 40275090 remains unfetched locally.",
+          "gap_id": "sky-island-catalog-denominators-and-errata",
+          "status": "unassessed_in_catalog"
+        }
+      ],
+      "gravity_g": 1.0,
+      "resupply_mode": "wind_and_condensation_intermittent",
+      "site_id": "sky-island",
+      "site_stressors": [
+        "high_altitude_uv_radiation",
+        "high_altitude_wind_and_mechanical_stress",
+        "intermittent_condensation_water_supply"
+      ],
+      "stress_envelope_label": "high-altitude UV radiation, wind stress, and intermittent condensation water",
+      "tier": "comparative_exploration",
+      "title": "High-Altitude Sky Island"
+    }
+  ],
+  "status": "descriptive_multisite_crop_trait_evidence_gap_matrix_not_agronomic_or_field_efficacy_evidence",
+  "substitutes_for_environmental_control": false,
+  "summary": {
+    "applicability_counts": {
+      "applicable": 1,
+      "limited_envelope": 5,
+      "not_applicable": 1
+    },
+    "bg_gates_status": "BG-001..015 UNRESOLVED",
+    "crewed_sites_with_crop_evidence_gaps": 6,
+    "sites_with_catalog_stressor_coverage": 0,
+    "sites_with_established_agronomic_efficacy": 0,
+    "sustainability": "not_assessed",
+    "total_explicit_evidence_gaps": 19,
+    "total_sites": 7
+  },
+  "synthetic": true
+}

@@ -55,6 +55,7 @@ baseevidence audit-outcomes data/outcomes.json --studies data/studies.json --out
 baseevidence audit-plant-addendum data/plant_addendum.json --studies data/studies.json --json
 baseevidence export-desk-receipt --outcomes data/outcomes.json --studies data/studies.json --plant-addendum data/plant_addendum.json --out artifacts/desk-receipt.json
 baseevidence emit-settlement --scenario examples/settlement-001/scenario.json --out artifacts/settlement-contribution.json
+baseevidence emit-settlement-002 --scenario examples/settlement-002/scenario.json --out artifacts/settlement-002-contribution.json --gaps-out artifacts/settlement-002-site-evidence-gaps.json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
@@ -165,6 +166,19 @@ via `crop_trait_evidence_handoff`. All nine physical and labor resources stay
 honestly `not_assessed` (`null`), `BG-001..015` stay UNRESOLVED, and
 `sustainability` stays `not_assessed`. See [docs/settlement-001.md](docs/settlement-001.md)
 and [examples/settlement-001/contribution.json](examples/settlement-001/contribution.json).
+
+Use `emit-settlement-002 [--scenario examples/settlement-002/scenario.json] [--out PATH] [--gaps-out PATH]`
+to emit the deterministic, synthetic 7-site `settlement-contribution/2` ledger
+entry and `baseevidence-site-evidence-gaps/1` crop-stress trait evidence gap
+matrix (covering `earth-subsurface`, `earth-underwater`, `mars-subsurface`,
+`moon-subsurface`, `orbital-station`, `satellite-platform` as `not_applicable`,
+and `sky-island`, while keeping `deep-space-ship` deferred). All 9 canonical
+resources stay honestly `not_assessed` (`null`) across all 7 sites
+(`evidence_or_dimensionless_only`), `BG-001..015` stay UNRESOLVED,
+`sustainability` stays `not_assessed`, and zero guide designs or deployment
+claims are emitted. See [docs/settlement-002.md](docs/settlement-002.md),
+[examples/settlement-002/contribution.json](examples/settlement-002/contribution.json),
+and [examples/settlement-002/site-evidence-gaps.json](examples/settlement-002/site-evidence-gaps.json).
 
 Signal roles now distinguish benefit, harm, context and unclear observations.
 A detected RNA off-target signal is not a benefit, and no detected serious
