@@ -10,4 +10,6 @@ examples/coverage-audit/report.json text eol=lf
 examples/plant-agriculture-rollup/report.json text eol=lf
 examples/settlement-001/*.json text eol=lf
 examples/settlement-002/*.json text eol=lf
+examples/settlement-003/*.json text eol=lf
+src/baseevidence/settlement_operations.py text eol=lf
 data/raw/** -text

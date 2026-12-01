@@ -56,6 +56,7 @@ baseevidence audit-plant-addendum data/plant_addendum.json --studies data/studie
 baseevidence export-desk-receipt --outcomes data/outcomes.json --studies data/studies.json --plant-addendum data/plant_addendum.json --out artifacts/desk-receipt.json
 baseevidence emit-settlement --scenario examples/settlement-001/scenario.json --out artifacts/settlement-contribution.json
 baseevidence emit-settlement-002 --scenario examples/settlement-002/scenario.json --out artifacts/settlement-002-contribution.json --gaps-out artifacts/settlement-002-site-evidence-gaps.json
+baseevidence emit-settlement-003 --scenario examples/settlement-003/scenario.json --out artifacts/settlement-003-operations-contribution.json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
@@ -179,6 +180,16 @@ resources stay honestly `not_assessed` (`null`) across all 7 sites
 claims are emitted. See [docs/settlement-002.md](docs/settlement-002.md),
 [examples/settlement-002/contribution.json](examples/settlement-002/contribution.json),
 and [examples/settlement-002/site-evidence-gaps.json](examples/settlement-002/site-evidence-gaps.json).
+
+Use `emit-settlement-003 [--scenario examples/settlement-003/scenario.json] [--out PATH]`
+to emit the deterministic, synthetic `operations-contribution/1` ledger entry
+for `gene-editing-evidence` (`capabilities: []`, `S0_software_only` automated
+evidence audits and `S3_crew_judgement_only` human adjudication across the 7
+crewed research/farm sites, `literature_evidence_only` `genomic_instability`
+links, and link-only crop-trait handoff to `rural-florida-agriculture`; no
+wet-lab protocol, clinical, or agronomic release claim). See
+[docs/settlement-003.md](docs/settlement-003.md) and
+[examples/settlement-003/operations-contribution.json](examples/settlement-003/operations-contribution.json).
 
 Signal roles now distinguish benefit, harm, context and unclear observations.
 A detected RNA off-target signal is not a benefit, and no detected serious
