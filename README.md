@@ -58,6 +58,7 @@ baseevidence emit-settlement --scenario examples/settlement-001/scenario.json --
 baseevidence emit-settlement-002 --scenario examples/settlement-002/scenario.json --out artifacts/settlement-002-contribution.json --gaps-out artifacts/settlement-002-site-evidence-gaps.json
 baseevidence emit-settlement-003 --scenario examples/settlement-003/scenario.json --out artifacts/settlement-003-operations-contribution.json
 baseevidence emit-settlement-004 --scenario examples/settlement-004/scenario.json --out artifacts/settlement-004-operations-contribution.json
+baseevidence emit-settlement-005 --scenario examples/settlement-005/scenario.json --out artifacts/settlement-005-operations-contribution.json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
@@ -204,6 +205,22 @@ on the 7 terrestrial/habitat farm sites, adding `evidence_depth` grades
 `rural-florida-agriculture`; no flight, wet-lab protocol, clinical, or
 agronomic release claim). See [docs/settlement-004.md](docs/settlement-004.md)
 and [examples/settlement-004/operations-contribution.json](examples/settlement-004/operations-contribution.json).
+
+Use `emit-settlement-005 [--scenario examples/settlement-005/scenario.json] [--out PATH]`
+to emit the deterministic, synthetic `operations-contribution/3` ledger entry
+for `gene-editing-evidence` in the 14-active-repo (plus 6 read-only
+`retired_repos`) `settlement-005` wave (`capabilities: []`, keeping
+`longevity_links` strictly on `genomic_instability` with
+`evidence_depth` grades `E3_in_vivo_model` / `E1_in_vitro_or_correlative` and
+`owner_review_status: "pending"`, formally elevating `coverage-audit`
+(`src/baseevidence/coverage_audit.py`), `verify-receipts`
+(`src/baseevidence/receipts.py`), and `export-desk-receipt`
+(`baseevidence-desk-receipt/1`) as the active portfolio denominator and receipt
+anchor following retirement of `regen-benchmark-kit`, and adding live
+link-only dependencies on `bioprinting-workbench` and
+`iris-color-without-contacts`; no flight, wet-lab protocol, clinical, cosmetic,
+or agronomic release claim). See [docs/settlement-005.md](docs/settlement-005.md)
+and [examples/settlement-005/operations-contribution.json](examples/settlement-005/operations-contribution.json).
 
 Signal roles now distinguish benefit, harm, context and unclear observations.
 A detected RNA off-target signal is not a benefit, and no detected serious
