@@ -57,6 +57,7 @@ baseevidence export-desk-receipt --outcomes data/outcomes.json --studies data/st
 baseevidence emit-settlement --scenario examples/settlement-001/scenario.json --out artifacts/settlement-contribution.json
 baseevidence emit-settlement-002 --scenario examples/settlement-002/scenario.json --out artifacts/settlement-002-contribution.json --gaps-out artifacts/settlement-002-site-evidence-gaps.json
 baseevidence emit-settlement-003 --scenario examples/settlement-003/scenario.json --out artifacts/settlement-003-operations-contribution.json
+baseevidence emit-settlement-004 --scenario examples/settlement-004/scenario.json --out artifacts/settlement-004-operations-contribution.json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
@@ -190,6 +191,19 @@ links, and link-only crop-trait handoff to `rural-florida-agriculture`; no
 wet-lab protocol, clinical, or agronomic release claim). See
 [docs/settlement-003.md](docs/settlement-003.md) and
 [examples/settlement-003/operations-contribution.json](examples/settlement-003/operations-contribution.json).
+
+Use `emit-settlement-004 [--scenario examples/settlement-004/scenario.json] [--out PATH]`
+to emit the deterministic, synthetic `operations-contribution/2` ledger entry
+for `gene-editing-evidence` (`capabilities: []`, extending the automated
+variant/off-target audit and human adjudication tasks to `deep-space-ship`
+under `comparative_transit_ledger` while keeping the crop-trait boundary audit
+on the 7 terrestrial/habitat farm sites, adding `evidence_depth` grades
+`E3_in_vivo_model` and `E1_in_vitro_or_correlative` to the
+`literature_evidence_only` `genomic_instability` links, and cross-linking
+`geroscience-compound-atlas` for citation-audit provenance discipline alongside
+`rural-florida-agriculture`; no flight, wet-lab protocol, clinical, or
+agronomic release claim). See [docs/settlement-004.md](docs/settlement-004.md)
+and [examples/settlement-004/operations-contribution.json](examples/settlement-004/operations-contribution.json).
 
 Signal roles now distinguish benefit, harm, context and unclear observations.
 A detected RNA off-target signal is not a benefit, and no detected serious

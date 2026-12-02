@@ -24,6 +24,12 @@ from baseevidence.settlement_003 import (
     encode_settlement_003_contribution,
     write_settlement_003_contribution,
 )
+from baseevidence.settlement_004 import (
+    DEFAULT_SCENARIO_004_RELPATH,
+    build_settlement_004_contribution,
+    encode_settlement_004_contribution,
+    write_settlement_004_contribution,
+)
 from baseevidence.settlement_multisite import (
     build_settlement_multisite_bundle,
     write_settlement_multisite_outputs,
@@ -141,6 +147,13 @@ def main(argv=None):
     settlement_v3.add_argument("--scenario", default=None,
                                help="Settlement-003 scenario JSON path; defaults to examples/settlement-003/scenario.json")
     settlement_v3.add_argument("--out", default=None,
+                               help="Destination operations-contribution JSON file path (must not already exist; omits file write when omitted)")
+    settlement_v4 = actions.add_parser(
+        "emit-settlement-004",
+        help="Emit deterministic synthetic settlement-004 operations-contribution/2 JSON for gene-editing-evidence; literature/evidence auditing only, no wet-lab or clinical claims")
+    settlement_v4.add_argument("--scenario", default=None,
+                               help="Settlement-004 scenario JSON path; defaults to examples/settlement-004/scenario.json")
+    settlement_v4.add_argument("--out", default=None,
                                help="Destination operations-contribution JSON file path (must not already exist; omits file write when omitted)")
     args = parser.parse_args(argv)
     if args.command == "audit-coverage" and args.input is not None:
@@ -301,6 +314,23 @@ def main(argv=None):
                 encoded = write_settlement_003_contribution(contribution, args.out)
             else:
                 encoded = encode_settlement_003_contribution(contribution)
+            print(encoded.decode("utf-8"), end="")
+            return 0
+        if args.command == "emit-settlement-004":
+            repo_root = Path(__file__).resolve().parents[2]
+            scenario_path = (
+                Path(args.scenario)
+                if args.scenario is not None
+                else repo_root / DEFAULT_SCENARIO_004_RELPATH
+            )
+            contribution = build_settlement_004_contribution(
+                scenario_path,
+                repo_root=repo_root,
+            )
+            if args.out is not None:
+                encoded = write_settlement_004_contribution(contribution, args.out)
+            else:
+                encoded = encode_settlement_004_contribution(contribution)
             print(encoded.decode("utf-8"), end="")
             return 0
         if args.command == "audit-coverage" and args.input is None:
