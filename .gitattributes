@@ -16,4 +16,6 @@ examples/settlement-004/*.json text eol=lf
 src/baseevidence/settlement_004_contract.py text eol=lf
 examples/settlement-005/*.json text eol=lf
 src/baseevidence/settlement_005_contract.py text eol=lf
+examples/settlement-006/*.json text eol=lf
+src/baseevidence/settlement_006_contract.py text eol=lf
 data/raw/** -text

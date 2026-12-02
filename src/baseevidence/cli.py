@@ -36,6 +36,15 @@ from baseevidence.settlement_005 import (
     encode_settlement_005_contribution,
     write_settlement_005_contribution,
 )
+from baseevidence.settlement_006 import (
+    DEFAULT_SCENARIO_006_RELPATH,
+    build_owner_s3_worksheet,
+    build_settlement_006_contribution,
+    encode_owner_s3_worksheet,
+    encode_settlement_006_contribution,
+    write_owner_s3_worksheet,
+    write_settlement_006_contribution,
+)
 from baseevidence.settlement_multisite import (
     build_settlement_multisite_bundle,
     write_settlement_multisite_outputs,
@@ -168,6 +177,20 @@ def main(argv=None):
                                help="Settlement-005 scenario JSON path; defaults to examples/settlement-005/scenario.json")
     settlement_v5.add_argument("--out", default=None,
                                help="Destination operations-contribution JSON file path (must not already exist; omits file write when omitted)")
+    settlement_v6 = actions.add_parser(
+        "emit-settlement-006",
+        help="Emit deterministic synthetic settlement-006 operations-contribution/4 JSON for gene-editing-evidence; literature/evidence auditing only, no wet-lab or clinical claims")
+    settlement_v6.add_argument("--scenario", default=None,
+                               help="Settlement-006 scenario JSON path; defaults to examples/settlement-006/scenario.json")
+    settlement_v6.add_argument("--out", default=None,
+                               help="Destination operations-contribution JSON file path (must not already exist; omits file write when omitted)")
+    s3_ws = actions.add_parser(
+        "export-s3-worksheet",
+        help="Emit deterministic non-authorizing owner-s3-adjudication-worksheet/1 JSON for gene-editing-evidence; agent self-signing forbidden")
+    s3_ws.add_argument("--scenario", default=None,
+                       help="Settlement-006 scenario JSON path; defaults to examples/settlement-006/scenario.json")
+    s3_ws.add_argument("--out", default=None,
+                       help="Destination Owner-S3 worksheet JSON file path (must not already exist; omits file write when omitted)")
     args = parser.parse_args(argv)
     if args.command == "audit-coverage" and args.input is not None:
         if args.out is None:
@@ -361,6 +384,40 @@ def main(argv=None):
                 encoded = write_settlement_005_contribution(contribution, args.out)
             else:
                 encoded = encode_settlement_005_contribution(contribution)
+            print(encoded.decode("utf-8"), end="")
+            return 0
+        if args.command == "emit-settlement-006":
+            repo_root = Path(__file__).resolve().parents[2]
+            scenario_path = (
+                Path(args.scenario)
+                if args.scenario is not None
+                else repo_root / DEFAULT_SCENARIO_006_RELPATH
+            )
+            contribution = build_settlement_006_contribution(
+                scenario_path,
+                repo_root=repo_root,
+            )
+            if args.out is not None:
+                encoded = write_settlement_006_contribution(contribution, args.out)
+            else:
+                encoded = encode_settlement_006_contribution(contribution)
+            print(encoded.decode("utf-8"), end="")
+            return 0
+        if args.command == "export-s3-worksheet":
+            repo_root = Path(__file__).resolve().parents[2]
+            scenario_path = (
+                Path(args.scenario)
+                if args.scenario is not None
+                else repo_root / DEFAULT_SCENARIO_006_RELPATH
+            )
+            worksheet = build_owner_s3_worksheet(
+                scenario_path,
+                repo_root=repo_root,
+            )
+            if args.out is not None:
+                encoded = write_owner_s3_worksheet(worksheet, args.out)
+            else:
+                encoded = encode_owner_s3_worksheet(worksheet)
             print(encoded.decode("utf-8"), end="")
             return 0
         if args.command == "audit-coverage" and args.input is None:
