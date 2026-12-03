@@ -11,6 +11,7 @@ from baseevidence.correction import correction
 from baseevidence.coverage_audit import build_coverage_audit
 from baseevidence.fetch import write_receipt
 from baseevidence.outcomes import DESIGNS, DOMAINS, HIERARCHIES, SIGNAL_ROLES, STATUSES, domain_rollup, outcome_report
+from baseevidence.perturbation_request_pack import check_perturbation_pack, emit_perturbation_pack
 from baseevidence.plant_addendum import audit_plant_addendum, export_desk_receipt
 from baseevidence.receipts import verification_summary, verify_receipts
 from baseevidence.settlement import (
@@ -44,6 +45,12 @@ from baseevidence.settlement_006 import (
     encode_settlement_006_contribution,
     write_owner_s3_worksheet,
     write_settlement_006_contribution,
+)
+from baseevidence.settlement_007 import (
+    DEFAULT_SCENARIO_007_RELPATH,
+    build_settlement_007_contribution,
+    encode_settlement_007_contribution,
+    write_settlement_007_contribution,
 )
 from baseevidence.settlement_multisite import (
     build_settlement_multisite_bundle,
@@ -191,6 +198,20 @@ def main(argv=None):
                        help="Settlement-006 scenario JSON path; defaults to examples/settlement-006/scenario.json")
     s3_ws.add_argument("--out", default=None,
                        help="Destination Owner-S3 worksheet JSON file path (must not already exist; omits file write when omitted)")
+    settlement_v7 = actions.add_parser(
+        "emit-settlement-007",
+        help="Emit deterministic synthetic settlement-007 operations-contribution/5 JSON with virtual_cell_tool_hooks for gene-editing-evidence; literature/evidence auditing only")
+    settlement_v7.add_argument("--scenario", default=None,
+                               help="Settlement-007 scenario JSON path; defaults to examples/settlement-007/scenario.json")
+    settlement_v7.add_argument("--out", default=None,
+                               help="Destination operations-contribution JSON file path (must not already exist; omits file write when omitted)")
+    pert_pack = actions.add_parser(
+        "perturbation-request-pack",
+        help="Emit or verify strictly in_silico_or_synthetic_only CRISPR perturbation dry-run request fixtures (zero guide RNA sequences)")
+    pert_pack.add_argument("action", choices=("emit", "check"),
+                           help="Emit or check examples/settlement-007/perturbation-pack/")
+    pert_pack.add_argument("--out-dir", default=None,
+                           help="Optional target directory; defaults to examples/settlement-007/perturbation-pack")
     args = parser.parse_args(argv)
     if args.command == "audit-coverage" and args.input is not None:
         if args.out is None:
@@ -419,6 +440,32 @@ def main(argv=None):
             else:
                 encoded = encode_owner_s3_worksheet(worksheet)
             print(encoded.decode("utf-8"), end="")
+            return 0
+        if args.command == "emit-settlement-007":
+            repo_root = Path(__file__).resolve().parents[2]
+            scenario_path = (
+                Path(args.scenario)
+                if args.scenario is not None
+                else repo_root / DEFAULT_SCENARIO_007_RELPATH
+            )
+            contribution = build_settlement_007_contribution(
+                scenario_path,
+                repo_root=repo_root,
+            )
+            if args.out is not None:
+                encoded = write_settlement_007_contribution(contribution, args.out)
+            else:
+                encoded = encode_settlement_007_contribution(contribution)
+            print(encoded.decode("utf-8"), end="")
+            return 0
+        if args.command == "perturbation-request-pack":
+            repo_root = Path(__file__).resolve().parents[2]
+            out_dir = Path(args.out_dir) if args.out_dir is not None else None
+            if args.action == "emit":
+                res = emit_perturbation_pack(repo_root=repo_root, out_dir=out_dir)
+            else:
+                res = check_perturbation_pack(repo_root=repo_root, out_dir=out_dir)
+            print(json.dumps({"status": "ok", "action": args.action, "files": res}, indent=2, sort_keys=True))
             return 0
         if args.command == "audit-coverage" and args.input is None:
             data_dir = Path(__file__).resolve().parents[2] / "data"

@@ -1,0 +1,157 @@
+{
+  "audited_monogenic_targets": [
+    {
+      "context": "Liver LNP adenine base-editing cholesterol biomarker models and phase 1 human trials",
+      "gene_symbol": "PCSK9",
+      "study_ids": [
+        "pcsk9-primates-2021",
+        "pcsk9-macaques-2021",
+        "pcsk9-vereve102-humans-2026",
+        "pcsk9-yolt101-humans-2026"
+      ]
+    },
+    {
+      "context": "Ex vivo CD34+ HSPC promoter base editing for fetal hemoglobin reactivation (BEACON)",
+      "gene_symbol": "HBG1",
+      "study_ids": [
+        "sickle-beacon-risto-2026"
+      ]
+    },
+    {
+      "context": "Ex vivo CD34+ HSPC promoter base editing for fetal hemoglobin reactivation (BEACON)",
+      "gene_symbol": "HBG2",
+      "study_ids": [
+        "sickle-beacon-risto-2026"
+      ]
+    },
+    {
+      "context": "Patient-derived fibroblast and engineered skin-equivalent RDEB nonsense-allele correction",
+      "gene_symbol": "COL7A1",
+      "study_ids": [
+        "col7a1-rdeb-2022"
+      ]
+    },
+    {
+      "context": "iPSC-RPE Kir7.1 rescue and localized RPE knock-in mouse LCA16 channelopathy model",
+      "gene_symbol": "KCNJ13",
+      "study_ids": [
+        "kcnj13-retina-2023"
+      ]
+    },
+    {
+      "context": "Transgenic mouse Hutchinson-Gilford progeria laminopathy in vivo ABE rescue precedent",
+      "gene_symbol": "LMNA",
+      "study_ids": [
+        "progeria-mice-2021"
+      ]
+    },
+    {
+      "context": "Hereditary tyrosinemia type I mouse metabolic-bypass disruption via ABE8e-Y149V",
+      "gene_symbol": "HPD",
+      "study_ids": [
+        "abe8e-y149v-2026"
+      ]
+    },
+    {
+      "context": "Ex vivo CAR-adapted T-cell allelic signaling reprogramming in preclinical tumor models",
+      "gene_symbol": "PIK3CD",
+      "study_ids": [
+        "car-t-pik3cd-2026"
+      ]
+    },
+    {
+      "context": "T-cell receptor beta constant locus co-knockout context audited in car-t-pik3cd-2026",
+      "gene_symbol": "TRBC1",
+      "study_ids": [
+        "car-t-pik3cd-2026"
+      ]
+    },
+    {
+      "context": "T-cell receptor beta constant locus co-knockout context audited in car-t-pik3cd-2026",
+      "gene_symbol": "TRBC2",
+      "study_ids": [
+        "car-t-pik3cd-2026"
+      ]
+    }
+  ],
+  "clinical_or_therapeutic_authorized": false,
+  "confirmatory_claim_allowed": false,
+  "disclaimer": "AI-assisted personal hobby and learning dry-run perturbation request pack for base-editing-evidence (settlement-007). Strictly in_silico_or_synthetic_only transcriptional triage anchored read-only to audited monogenic catalog records in data/studies.json and data/outcomes.json. guide_design_or_protocol_provided is false: zero guide RNA sequences, zero PAM/protospacer designs, and zero wet-lab or clinical instructions are provided. Transcriptional predictions never substitute for measured intended-only vs. allele-fraction editing, off-target DNA/RNA assays, or independent-unit denominators (27 recorded / 27 null).",
+  "evidence_tier": "in_silico_or_synthetic_only",
+  "fixtures": [
+    {
+      "bytes": 1804,
+      "evidence_tier": "in_silico_or_synthetic_only",
+      "filename": "cellgemma-crispr-ko-pcsk9.json",
+      "model": "google/cellgemma-e4b",
+      "path": "examples/settlement-007/perturbation-pack/cellgemma-crispr-ko-pcsk9.json",
+      "request_id": "base-editing-cellgemma-crispr-ko-pcsk9-v1",
+      "schema_version": "cellgemma-perturbation-request/1",
+      "sha256": "466377e9fc90af91b89ef33aa1a8112c8976c8d31d78306595df68caf1cb1bf7"
+    },
+    {
+      "bytes": 1701,
+      "evidence_tier": "in_silico_or_synthetic_only",
+      "filename": "cellgemma-crispr-a-hbg.json",
+      "model": "google/cellgemma-e4b",
+      "path": "examples/settlement-007/perturbation-pack/cellgemma-crispr-a-hbg.json",
+      "request_id": "base-editing-cellgemma-crispr-a-hbg-v1",
+      "schema_version": "cellgemma-perturbation-request/1",
+      "sha256": "9f633eb94c5d19aa892d24e4dd9f63e8e15137840da708432e9b1ac568dd91de"
+    },
+    {
+      "bytes": 1861,
+      "evidence_tier": "in_silico_or_synthetic_only",
+      "filename": "arc-state-st-monogenic.json",
+      "model": "arc-state-st",
+      "path": "examples/settlement-007/perturbation-pack/arc-state-st-monogenic.json",
+      "request_id": "base-editing-arc-state-st-monogenic-v1",
+      "schema_version": "arc-state-st-request/1",
+      "sha256": "ac83742d134068a9e58ef029796b73b74e0f158869817d84fab1855555e0bdcb"
+    },
+    {
+      "bytes": 2126,
+      "evidence_tier": "in_silico_or_synthetic_only",
+      "filename": "arc-stack-offtarget-context.json",
+      "model": "arc-stack",
+      "path": "examples/settlement-007/perturbation-pack/arc-stack-offtarget-context.json",
+      "request_id": "base-editing-arc-stack-offtarget-context-v1",
+      "schema_version": "arc-stack-request/1",
+      "sha256": "81b4bf8fc2853fbdb54ec11c3a40773065bed74f34c730866926cf91e1922438"
+    }
+  ],
+  "guide_design_or_protocol_provided": false,
+  "guide_rna_sequences_included": false,
+  "independent_unit_denominators": {
+    "recorded": 27,
+    "total_observations": 54,
+    "total_studies": 23,
+    "undocumented_null": 27
+  },
+  "repo": "base-editing-evidence",
+  "scenario_id": "settlement-007",
+  "schema": "baseevidence-perturbation-request-pack/1",
+  "scientific_review": "not_established_by_this_tool",
+  "source_pins": {
+    "coverage_audit_json": {
+      "bytes": 25954,
+      "path": "examples/coverage-audit/report.json",
+      "sha256": "6e828eb5e3b716b28ab025bac49e204d4a2258651d1162277e80207920c69916"
+    },
+    "outcomes_json": {
+      "bytes": 68505,
+      "observation_count": 54,
+      "path": "data/outcomes.json",
+      "recorded_independent_unit_counts": 27,
+      "sha256": "aaca627e4df181ced100fe5d3fd7e775390abbb48f182131829234ea2323729f",
+      "undocumented_null_independent_unit_counts": 27
+    },
+    "studies_json": {
+      "bytes": 38138,
+      "path": "data/studies.json",
+      "sha256": "1ab4ad29c47f7001cd88eddfed709a8286f6b9ed00764d05bd961486cd98fb58",
+      "study_count": 23
+    }
+  },
+  "wet_lab_validation_required": true
+}
